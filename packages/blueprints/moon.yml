@@ -1,4 +1,5 @@
 language: typescript
+tags: ["layer-design"]
 
 tasks:
   # Every suite, with the parity of the Rust core against the TypeScript reference and its perf

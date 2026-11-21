@@ -1,6 +1,7 @@
 # `apps/blueprint` and `packages/blueprint` share a folder name: this project takes its own id.
 id: "blueprint-site"
 language: typescript
+tags: ["layer-docs"]
 
 tasks:
   dev:
