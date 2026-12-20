@@ -1,5 +1,4 @@
-import { Badge, Button, Tag } from "@forgeron/ui";
-import { Brand } from "./Brand";
+import { SiteHeader } from "@forgeron/ui";
 
 export type Page = "home" | "library" | "playground" | "format" | "notes" | "none";
 
@@ -11,32 +10,14 @@ export const NAV = [
   ["notes", "/notes", "Notes"],
 ] as const;
 
-/** The top bar: the logo, the Labs badge, the pages, the version and GitHub. */
-export function Header({ page, version }: { page: Page; version: string }) {
+/** The shared Labs header (kit): the anvil, a slash, BLUEPRINTS, the pages, one primary key. */
+export function Header({ page }: { page: Page }) {
   return (
-    <header className="bp-nav">
-      <Brand />
-      <Badge tone="violet" variant="outline">
-        Labs
-      </Badge>
-      <nav className="bp-links" aria-label="Site">
-        {NAV.map(([id, href, label]) => (
-          <Button
-            key={id}
-            size="sm"
-            variant="ghost"
-            href={href}
-            aria-current={page === id ? "page" : undefined}
-          >
-            {label}
-          </Button>
-        ))}
-      </nav>
-      <span className="fg-grow" />
-      <Tag>v{version}</Tag>
-      <Button size="sm" href="https://github.com/forgeronsh/blueprints">
-        GitHub
-      </Button>
-    </header>
+    <SiteHeader
+      site="blueprints"
+      current={NAV.find(([id]) => id === page)?.[1]}
+      nav={NAV.map(([, href, label]) => ({ label, href }))}
+      action={{ label: "GitHub", href: "https://github.com/forgeronsh/blueprints", external: true }}
+    />
   );
 }

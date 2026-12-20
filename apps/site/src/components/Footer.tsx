@@ -1,24 +1,12 @@
-import { Brand } from "./Brand";
-import { NAV } from "./Header";
+import { SiteFooter } from "@forgeron/ui";
 
-/** The foot of every page: the logo, the pages, llms.txt and the licence. */
+/** The shared Labs footer (kit). One component, so the chosen footer design replaces it in one place. */
 export function Footer() {
   return (
-    <footer className="bp-foot">
-      <span className="fg-b-row bp-gap8">
-        <Brand size={14} />
-        <span className="fg-faint">Labs</span>
-      </span>
-      <span className="fg-grow" />
-      {NAV.map(([id, href, label]) => (
-        <a key={id} className="bp-flink" href={href}>
-          {label}
-        </a>
-      ))}
-      <a className="bp-flink" href="/llms.txt">
-        llms.txt
-      </a>
-      <span className="fg-faint">Apache-2.0</span>
-    </footer>
+    <SiteFooter
+      current="blueprints"
+      copyright="Blueprints · Apache-2.0"
+      links={[{ label: "llms.txt", href: "/llms.txt" }]}
+    />
   );
 }
