@@ -1,4 +1,4 @@
-//! Blueprint's hot path (docs/blueprint/engine.md §3, "The frame", steps 7–10): blocks into a
+//! Blueprint's hot path (docs/engine.md §3, "The frame", steps 7–10): blocks into a
 //! low-resolution frame of materials, painter's order or a depth buffer, labels placed around the
 //! drawing, then shading and paint. A crate of its own so that it builds at `opt-level = 3`
 //! while `fg-blueprint` (the reader, the scene, timelines, machines, rigs) builds for size; the

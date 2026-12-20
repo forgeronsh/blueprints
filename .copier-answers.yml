@@ -1,0 +1,12 @@
+# Changes here are overwritten by `copier update`: never edit this file by hand.
+_commit: v0.7.0-2-g1a7a207
+_src_path: /home/user/template
+description: Isometric pixel scenes with their own format and engine
+license: Apache-2.0
+method: none
+owner: forgeronsh
+preset: ts-rust
+project_name: blueprints
+release: true
+updates: renovate
+year: '2026'

@@ -1,22 +1,22 @@
 /**
  * The Part library at build time: every part and assembly of the Blueprint library
- * (`@forgeron/libraries/blueprints`), each framed alone and drawn by the engine into a static
+ * (`@forgeronsh/blueprints/scenes`), each framed alone and drawn by the engine into a static
  * SVG (`toSvg`, colours as `var(--token, fallback)`), the same core the site and the viewer run.
  * Node only: it starts the engine from the module file.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { dither, pixelate, plan, toSvg } from "@forgeron/blueprint";
-import { createScene, initBlueprintSync } from "@forgeron/blueprint/engine";
+import { dither, pixelate, plan, toSvg } from "@forgeronsh/blueprints";
+import { createScene, initBlueprintSync } from "@forgeronsh/blueprints/engine";
 import {
   type BlueprintFile,
   type Library,
   type Prim,
   readBlueprint,
   type Scene,
-} from "@forgeron/blueprint/format";
-import { library } from "@forgeron/libraries/blueprints";
+} from "@forgeronsh/blueprints/format";
+import { library } from "@forgeronsh/blueprints/scenes";
 
 /** One card of the library page. */
 export interface PartEntry {
@@ -48,10 +48,10 @@ export const PREVIEW = { width: 360, height: 240, pixel: 2 } as const;
 
 let started = false;
 
-/** Starts the engine from `packages/blueprint/wasm/` (a bundled build cannot find it by itself). */
+/** Starts the engine from `packages/blueprints/wasm/` (a bundled build cannot find it by itself). */
 function startEngine(): void {
   if (started) return;
-  const entry = createRequire(import.meta.url).resolve("@forgeron/blueprint");
+  const entry = createRequire(import.meta.url).resolve("@forgeronsh/blueprints");
   const root = dirname(dirname(entry));
   initBlueprintSync(readFileSync(join(root, "wasm", "fg_blueprint_bg.wasm")));
   started = true;

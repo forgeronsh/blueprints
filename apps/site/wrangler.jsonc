@@ -4,4 +4,8 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./dist" },
   "routes": [{ "pattern": "blueprint.forgeron.sh", "custom_domain": true }],
+  // Production is blueprint.forgeron.sh (a release of @forgeronsh/blueprints). A pull request uploads a
+  // version that is not deployed and answers on its own preview URL.
+  "workers_dev": false,
+  "preview_urls": true,
 }

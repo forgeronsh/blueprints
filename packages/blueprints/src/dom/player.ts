@@ -1,6 +1,6 @@
 /**
  * The player under `play` and `playCompiled`: a scene handle on a canvas, one engine call per
- * frame, handed to a presenter (docs/blueprint/engine.md §3). The loop itself is `loop.ts`; this
+ * frame, handed to a presenter (docs/engine.md §3). The loop itself is `loop.ts`; this
  * feeds it from the page (size, tokens, visibility, pointer). `play.ts` and `play-compiled.ts`
  * only make the handle, so that a page playing compiled scenes imports neither the reader nor the
  * writer.

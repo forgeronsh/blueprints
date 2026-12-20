@@ -28,7 +28,7 @@ describe("generated Rust", () => {
 
 describe("the built module", () => {
   it("stays within its budget: 150 KB raw, 60 KB gzip", () => {
-    const wasm = read("packages/blueprint/wasm/fg_blueprint_bg.wasm");
+    const wasm = read("packages/blueprints/wasm/fg_blueprint_bg.wasm");
     expect(wasm.length).toBeLessThanOrEqual(150 * 1024);
     expect(gzipSync(wasm, { level: 9 }).length).toBeLessThanOrEqual(60 * 1024);
   });

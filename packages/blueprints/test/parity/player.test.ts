@@ -1,5 +1,5 @@
 /**
- * The player's frame (docs/blueprint/engine.md, P3): exactly one `frame` call into the engine per
+ * The player's frame (docs/engine.md, P3): exactly one `frame` call into the engine per
  * drawn frame, no JavaScript allocation in a data scene's loop (heap delta over 600 frames under
  * `--expose-gc`), and the budgets of a frame from inputs to present: ≤ 3 ms for `erp-village`
  * full screen (720 × 450 raster, the script layer: its function, packing, raster, paint,
@@ -11,7 +11,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { sceneAtProgress } from "../../../../apps/site/src/illustrations/library/samples";
+import { sceneAtProgress } from "../reference/library/samples";
 import { plan } from "../../src/core/filters";
 import { resolvePalette } from "../../src/core/palette";
 import { present2d, type Presenter } from "../../src/dom/present-2d";
@@ -20,7 +20,8 @@ import { readBlueprint } from "../../src/format/index";
 import type { BlueprintFile } from "../../src/format/types";
 
 const repo = new URL("../../../../", import.meta.url);
-const SLACK = 3;
+// Budgets are for a quiet M4; a shared CI runner is several times slower, so it gets more room.
+const SLACK = process.env.CI ? 10 : 3;
 const results: Record<string, { p50: number; p95: number; budget: number; unit: "ms" }> = {};
 const colors = resolvePalette(plan().colors);
 
@@ -48,7 +49,7 @@ function stubCanvas(): HTMLCanvasElement {
 
 async function library(name: string) {
   const file = JSON.parse(
-    readFileSync(new URL(`packages/libraries/blueprints/${name}.bp`, repo), "utf8"),
+    readFileSync(new URL(`packages/blueprints/scenes/${name}.bp`, repo), "utf8"),
   ) as BlueprintFile;
   return readBlueprint(file, { location: `${name}.bp` });
 }
@@ -105,7 +106,7 @@ describe("the player's frame", () => {
 
   it("allocates nothing in a data scene's loop (600 frames, --expose-gc)", async () => {
     const gc = (globalThis as { gc?: () => void }).gc;
-    expect(gc, "run under --expose-gc (packages/blueprint/vitest.config.ts)").toBeTypeOf(
+    expect(gc, "run under --expose-gc (packages/blueprints/vitest.config.ts)").toBeTypeOf(
       "function",
     );
     const scene = createScene(await library("usage-iso"), "usage-iso");
@@ -156,7 +157,7 @@ describe("the player's frame", () => {
   });
 
   // The village at the middle of its explosion (the heaviest frame of the saga), as the site
-  // plays it now (from data: docs/blueprint/engine.md, "Village as data notes") and as it did
+  // plays it now (from data: docs/engine.md, "Village as data notes") and as it did
   // (its function on the script layer).
   it("erp-village at the explosion (p = 0.745), 720 × 450: from data ≤ 3 ms", async () => {
     const data = createScene(await library("erp-village"), "erp-village", {

@@ -1,5 +1,5 @@
-// The village as data (docs/blueprint/engine.md, "Village as data notes"): writes
-// packages/libraries/blueprints/erp-village.bp from this description of `village.ts`, part
+// The village as data (docs/engine.md, "Village as data notes"): writes
+// packages/blueprints/scenes/erp-village.bp from this description of `village.ts`, part
 // by part in the function's drawing order. What the function computes each frame from the clock
 // and the scroll becomes `calc` tracks (one IEEE operation per step, in the function's order, so
 // every value is the function's, bit for bit), the prims read those params, the procedural
@@ -21,11 +21,11 @@ import type {
   Prim,
   Scene,
   Track,
-} from "../../packages/blueprint/src/format";
-import { writeBlueprint } from "../../packages/blueprint/src/format";
-import type { Vec3 } from "../../packages/blueprint/src/core/types";
-import { along, glide, pathLength, X, Y, Z } from "../../apps/site/src/illustrations/parts";
-import { STEPS } from "../../apps/site/src/illustrations/steps";
+} from "../../packages/blueprints/src/format";
+import { writeBlueprint } from "../../packages/blueprints/src/format";
+import type { Vec3 } from "../../packages/blueprints/src/core/types";
+import { along, glide, pathLength, X, Y, Z } from "../../packages/blueprints/test/reference/parts";
+import { STEPS } from "../../packages/blueprints/test/reference/steps";
 
 // Under Node: the constants are V8's Math (Bun's sin and cos can be an ulp away, P1 note 2).
 if (process.versions.bun) {
@@ -42,7 +42,7 @@ if (process.versions.bun) {
   process.exit(run.status ?? 1);
 }
 
-const LIBRARY = "packages/libraries/blueprints";
+const LIBRARY = "packages/blueprints/scenes";
 const OUT = `${LIBRARY}/erp-village.bp`;
 
 // ── village.ts's helpers, verbatim ───────────────────────────────────────────

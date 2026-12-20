@@ -1,7 +1,7 @@
 /**
  * The raster's SIMD kernels (`fg-blueprint-raster`'s `simd`: shading, paint, a face's runs) against
  * the scalar code they replace, under WebAssembly: native tests run the scalar code only, so the
- * test module runs the comparison itself (`simd_self_test`, docs/blueprint/engine.md, "SIMD and
+ * test module runs the comparison itself (`simd_self_test`, docs/engine.md, "SIMD and
  * size notes"). The golden suites then hold the frames of both modules to the same pixels.
  */
 import { readFileSync } from "node:fs";

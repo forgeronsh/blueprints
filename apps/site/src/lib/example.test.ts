@@ -1,4 +1,4 @@
-import { readBlueprint, schemaErrors } from "@forgeron/blueprint/format";
+import { readBlueprint, schemaErrors } from "@forgeronsh/blueprints/format";
 import { describe, expect, it } from "vitest";
 import { EXAMPLE } from "./example";
 import { exampleStillAsync } from "./home";

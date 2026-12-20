@@ -1,5 +1,5 @@
 //! The WebAssembly entry points (feature "wasm"). Every call takes and returns numbers; bulk data
-//! goes through pointers into linear memory (docs/blueprint/engine.md §3, "WASM API"). One module
+//! goes through pointers into linear memory (docs/engine.md §3, "WASM API"). One module
 //! serves every canvas of a page, one handle each; handles keep their buffers between frames.
 
 use crate::paint::paint as paint_rgba;
@@ -343,7 +343,7 @@ pub fn free(handle: u32) {
 }
 
 /// The debug and contract outputs (feature "debug"): built into the test module of
-/// `packages/blueprint/wasm/debug/` only, never into the shipped one.
+/// `packages/blueprints/wasm/debug/` only, never into the shipped one.
 #[cfg(feature = "debug")]
 mod debug {
     use super::*;

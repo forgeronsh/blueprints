@@ -1,4 +1,4 @@
-import type { BlueprintFile } from "@forgeron/blueprint/format";
+import type { BlueprintFile } from "@forgeronsh/blueprints/format";
 
 /**
  * The home page's file: a part, an assembly that stacks it, and a scene that blinks a light and

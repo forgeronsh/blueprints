@@ -1,27 +1,24 @@
 ---
 import Layout from "../components/Layout.astro";
 import Viewer from "../islands/Viewer";
-import "@forgeron/canvas/styles.css";
-import "@forgeron/blueprint/canvas.css";
 ---
 
 <Layout
-  title="Viewer — Blueprint"
-  description="Open a .bp file in the Blueprint viewer: its scenes, assemblies and parts in the four iso views, played and scrubbed, its vars and machines."
+  title="Playground — Blueprint"
+  description="Edit a .bp file and watch its scene play again as you type."
   page="viewer"
 >
   <header class="rail sec-head">
     <span class="sec-index">0.3</span>
     <div class="sec-title">
-      <h1 class="f-title f-h2">Viewer</h1>
+      <h1 class="f-title f-h2">Playground</h1>
       <p class="t-lead">
-        Any scene of a .bp on a canvas: the four views, play and scrub, vars and machines. Take a file of
-        the library, or drop your own on the stage.
+        Pick a file of the library or drop your own, edit its text, and the scene plays again as you type. Errors are shown as the reader reports them.
       </p>
     </div>
     <div class="sec-meta t-mono">
       <div>Nothing leaves this page</div>
-      <div>@forgeron/blueprint/canvas</div>
+      <div>@forgeronsh/blueprints</div>
     </div>
   </header>
   <section class="rail bp-viewer" aria-label="Viewer">

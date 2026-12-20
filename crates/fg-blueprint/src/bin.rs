@@ -772,7 +772,7 @@ impl SceneBin {
 }
 
 // ── The tree, as text ──────────────────────────────────────────────────────────
-// Compared by the contract test with `describeScene` of packages/blueprint/src/format/scenebin.ts.
+// Compared by the contract test with `describeScene` of packages/blueprints/src/format/scenebin.ts.
 
 /// A number as the description writes it: an integer below 1e15 in decimal, else its bits in hex.
 pub fn describe_number(x: f64) -> String {

@@ -1,5 +1,5 @@
 /**
- * Perf budgets of P2 (docs/blueprint/engine.md §4), on the release module: the Rust part of an
+ * Perf budgets of P2 (docs/engine.md §4), on the release module: the Rust part of an
  * immediate frame (copy in, decode, raster, labels, shade) for `erp-village` and `machine` full
  * screen (720 × 450 raster) and a card, and `load` of the largest converted scene.
  *
@@ -9,7 +9,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { evaluate } from "../../../../apps/site/src/illustrations/library/samples";
+import { evaluate } from "../reference/library/samples";
 import { EngineHandle, EngineScene } from "../../src/engine/index";
 import { packBlocks } from "../../src/engine/pack";
 import { readBlueprint, writeSceneBin } from "../../src/format/index";
@@ -17,7 +17,8 @@ import type { BlueprintFile } from "../../src/format/types";
 import { fit } from "../../src/index";
 
 const repo = new URL("../../../../", import.meta.url);
-const SLACK = 3;
+// Budgets are for a quiet M4; a shared CI runner is several times slower, so it gets more room.
+const SLACK = process.env.CI ? 10 : 3;
 const results: Record<string, { p50: number; p95: number; budget: number; unit: "ms" }> = {};
 
 function measure(run: () => void, n = 120): { p50: number; p95: number } {
@@ -74,7 +75,7 @@ describe("perf (release module, p95)", () => {
   });
 
   it("load of the largest converted scene: ≤ 5 ms", async () => {
-    const dir = new URL("packages/libraries/blueprints/", repo);
+    const dir = new URL("packages/blueprints/scenes/", repo);
     const files = readdirSync(dir).filter((f) => f.endsWith(".bp"));
     let largest: { name: string; bin: Uint8Array } = { name: "", bin: new Uint8Array() };
     for (const f of files) {

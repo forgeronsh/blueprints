@@ -6,8 +6,8 @@ describe("rewriteDocLinks", () => {
     expect(
       rewriteDocLinks('<a href="engine.md">x</a> <a href="engine.md#2-the-format">y</a>'),
     ).toBe(
-      '<a href="https://github.com/forgeron-sh/monorepo/blob/main/docs/blueprint/engine.md">x</a> ' +
-        '<a href="https://github.com/forgeron-sh/monorepo/blob/main/docs/blueprint/engine.md#2-the-format">y</a>',
+      '<a href="https://github.com/forgeronsh/blueprints/blob/main/docs/engine.md">x</a> ' +
+        '<a href="https://github.com/forgeronsh/blueprints/blob/main/docs/engine.md#2-the-format">y</a>',
     );
   });
 

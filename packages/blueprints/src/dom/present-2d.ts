@@ -1,5 +1,5 @@
 /**
- * The 2D-canvas presenter (docs/blueprint/engine.md §3, "Presenters"), the default for page
+ * The 2D-canvas presenter (docs/engine.md §3, "Presenters"), the default for page
  * canvases: the engine paints RGBA inside its frame call (`palette` on the scene), this puts it
  * on the canvas with `putImageData`, from an `ImageData` over the module's memory (no copy, no
  * allocation per frame). With a grid gap it upscales by the pixel size into a reused buffer.

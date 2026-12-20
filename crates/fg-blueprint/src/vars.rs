@@ -1,4 +1,4 @@
-//! Vars: the scene's inputs from the host and from itself (docs/blueprint/engine.md §2, `Var`).
+//! Vars: the scene's inputs from the host and from itself (docs/engine.md §2, `Var`).
 //! A var's value, each frame, is the host's when the host set it, else the one a machine's
 //! current state sets, else its cycle's (an int var), else its default.
 

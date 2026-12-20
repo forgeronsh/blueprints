@@ -1,5 +1,5 @@
 /**
- * `playInWorker`: `play` with the engine in a worker (docs/blueprint/engine.md, "Worker and
+ * `playInWorker`: `play` with the engine in a worker (docs/engine.md, "Worker and
  * lazy-load notes"). The canvas goes to the worker (`transferControlToOffscreen`); the page keeps
  * only its inputs (CSS size, the palette read from its tokens, visibility, reduced motion, the
  * pointer, `set`, `release`, `emit`) and the outputs it listens to, so a frame costs the page

@@ -15,7 +15,7 @@ import type { Block, BoxBlock, DotBlock, LabelBlock, LineBlock } from "../core/t
  * browser. No reconciler, no context: the scene stays plain data.
  */
 
-const SPEC = Symbol.for("@forgeron/blueprint/marker");
+const SPEC = Symbol.for("@forgeronsh/blueprints/marker");
 
 type Spec = { block: (props: never) => Block } | { filter: (props: never) => Filter };
 

@@ -1,4 +1,4 @@
-// @forgeron/blueprint/dom: the canvas outputs, for the browser (and `serveBlueprint`, for the
+// @forgeronsh/blueprints/dom: the canvas outputs, for the browser (and `serveBlueprint`, for the
 // worker that plays a page's scenes).
 export { type FieldOptions, type MountedField, mountField } from "./field";
 export { type ImageOptions, type MountedImage, mountImage } from "./image";

@@ -1,5 +1,5 @@
 /**
- * `play`: a scene on a canvas, on the engine (docs/blueprint/engine.md §3). The scene is a
+ * `play`: a scene on a canvas, on the engine (docs/engine.md §3). The scene is a
  * `.bp` scene (`{ lib, scene }`, or `{ compiled, scene }` compiled at build time) or a scene
  * function or block list (the script layer); the loop calls the engine once per frame and hands
  * the result to a presenter: the 2D canvas by default, WebGL2 on request (at most four per page,

@@ -1,4 +1,4 @@
-//! The properties of `packages/blueprint/src/core/core.test.ts`, on the Rust core, and the cases
+//! The properties of `packages/blueprints/src/core/core.test.ts`, on the Rust core, and the cases
 //! of the z-buffer where painter's order fails.
 
 use fg_blueprint::block::flags;

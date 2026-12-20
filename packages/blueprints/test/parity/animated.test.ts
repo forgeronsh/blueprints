@@ -1,5 +1,5 @@
 /**
- * Animated parity (docs/blueprint/engine.md, P3, frozen in P4): every routed scene of the site,
+ * Animated parity (docs/engine.md, P3, frozen in P4): every routed scene of the site,
  * played by the engine's player (one `frame` call per frame), gives the frames of `golden.json`
  * (those that equalled the TypeScript reference buffer for buffer until P4 deleted it) at
  * t ∈ {0, 0.37, 1.7, 4.3, 9.2, 31.4} × the active sweep × progress ∈ {0, 0.05, …, 1} for the
@@ -21,7 +21,7 @@ import {
   isScroll,
   ROUTED,
   sceneAtProgress,
-} from "../../../../apps/site/src/illustrations/library/samples";
+} from "../reference/library/samples";
 import type { Frame } from "../../src/core/frame";
 import type { SceneFn } from "../../src/core/types";
 import { createScene, createScriptScene, type ScriptScene } from "../../src/engine/scene";
@@ -48,7 +48,7 @@ const mountsOf = (name: string) => (sizes.scenes as unknown as Record<string, Mo
 
 function fileOf(name: string): BlueprintFile {
   return JSON.parse(
-    readFileSync(new URL(`packages/libraries/blueprints/${name}.bp`, repo), "utf8"),
+    readFileSync(new URL(`packages/blueprints/scenes/${name}.bp`, repo), "utf8"),
   ) as BlueprintFile;
 }
 
@@ -211,7 +211,7 @@ describe.each(ROUTED)("%s", (name) => {
 describe.each(["production-line", "resources", "stack6"])("%s from its control file", (name) => {
   it("plays the frames of the script layer", async () => {
     const file = JSON.parse(
-      readFileSync(new URL(`packages/libraries/blueprints/control/${name}.bp`, repo), "utf8"),
+      readFileSync(new URL(`packages/blueprints/scenes/control/${name}.bp`, repo), "utf8"),
     ) as BlueprintFile;
     const control = await readBlueprint(file, { location: `${name}.bp` });
     const failures: string[] = [];
@@ -267,7 +267,7 @@ afterAll(() => {
     [
       "# Blueprint parity status",
       "",
-      "Written by `animated.test.ts` (docs/blueprint/engine.md, P3): each routed scene of the site, how the engine plays it, and whether its animated frames equal the frozen ones of `golden.json` (`material`, `ink`, `tone`, `color`, exact; frozen in P4 from frames equal to the TypeScript reference). **data**: the scene's `.bp` (converted by hand, `scripts/blueprint/by-hand.ts`) with its timelines; **script**: the scene function on the script layer, its blocks rasterised by the engine. A scene enters the data column only when it passes.",
+      "Written by `animated.test.ts` (docs/engine.md, P3): each routed scene of the site, how the engine plays it, and whether its animated frames equal the frozen ones of `golden.json` (`material`, `ink`, `tone`, `color`, exact; frozen in P4 from frames equal to the TypeScript reference). **data**: the scene's `.bp` (converted by hand, `scripts/blueprint/by-hand.ts`) with its timelines; **script**: the scene function on the script layer, its blocks rasterised by the engine. A scene enters the data column only when it passes.",
       "",
       `${ROUTED.length} scenes: ${data} from data, ${ROUTED.length - data} on the script layer; ${equal} equal over ${cases} cases.`,
       "",

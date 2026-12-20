@@ -1,5 +1,5 @@
 /**
- * The player's side of the engine (docs/blueprint/engine.md §3, "The frame"): a scene handle
+ * The player's side of the engine (docs/engine.md §3, "The frame"): a scene handle
  * whose every frame is one call. The host writes its inputs (clock, pointer, var values, events,
  * and for the script layer a packed block list) into blocks of WASM memory, calls `frame` once,
  * then reads the outputs block (flags, hovered tag, the root scope, each machine's state) and

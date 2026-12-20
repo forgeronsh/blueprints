@@ -1,5 +1,5 @@
 /**
- * The WebGL2 presenter (docs/blueprint/engine.md §3, "Presenters"), opt-in for full-screen
+ * The WebGL2 presenter (docs/engine.md §3, "Presenters"), opt-in for full-screen
  * scenes, the editor and scenes with post passes: the slot buffer goes up as an `R8UI` texture
  * straight from the module's memory, a palette uniform colours it and a full-screen triangle
  * upscales it by an integer and draws the grid gap. Browsers cap live contexts per page, so at

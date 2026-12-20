@@ -3,8 +3,8 @@ import { blueprint } from "./src/vite";
 
 // Every suite of the package: the unit tests of src/ (also run by the root configuration) and
 // the parity and perf suites of test/, against the TypeScript reference, under Node (parity is
-// defined against V8's Math, docs/blueprint/engine.md §5).
-//   bunx vitest run --config packages/blueprint/vitest.config.ts
+// defined against V8's Math, docs/engine.md §5).
+//   bunx vitest run --config packages/blueprints/vitest.config.ts
 export default defineConfig({
   plugins: [blueprint()],
   test: {

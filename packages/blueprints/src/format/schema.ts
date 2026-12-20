@@ -1,6 +1,6 @@
 /**
  * The JSON schema of a Blueprint file, version 1, as data. `scripts/blueprint/gen-schema.ts`
- * writes it to `packages/blueprint/schema/blueprint.v1.json` (a test fails when the file is
+ * writes it to `packages/blueprints/schema/blueprint.v1.json` (a test fails when the file is
  * stale), and `validate` (in `read.ts`) checks a file against this same object, so the published
  * schema and the reader never disagree. It mirrors `types.ts` shape for shape.
  */
@@ -66,7 +66,7 @@ export const SCHEMA: JsonSchema = {
   $id: SCHEMA_URL,
   title: "Blueprint file, version 1",
   description:
-    "A library of Parts, Assemblies and Scenes for the Blueprint engine. See docs/blueprint/format.md.",
+    "A library of Parts, Assemblies and Scenes for the Blueprint engine. See docs/format.md.",
   ...obj(
     {
       $schema: { const: SCHEMA_URL },

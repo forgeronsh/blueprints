@@ -1,5 +1,5 @@
 {
-  "name": "@forgeron/blueprint-site",
+  "name": "@blueprints/site",
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
@@ -7,24 +7,25 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "wrangler deploy",
+    "versions:upload": "wrangler versions upload"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.2",
-    "@forgeron/blueprint": "workspace:*",
-    "@forgeron/canvas": "workspace:*",
-    "@forgeron/icons": "workspace:*",
-    "@forgeron/libraries": "workspace:*",
-    "@forgeron/ui": "workspace:*",
-    "astro": "7.4.5",
+    "@astrojs/react": "7.1.10",
+    "@blueprints/tsconfig": "workspace:*",
+    "@forgeron/icons": "https://github.com/forgeronsh/ui/releases/download/icons-v0.1.1/forgeron-icons-0.1.1.tgz",
+    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.5.0/forgeron-ui-0.5.0.tgz",
+    "@forgeronsh/blueprints": "workspace:*",
+    "astro": "7.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@forgeron/tsconfig": "workspace:*",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "wrangler": "4.173.1"
   }
 }

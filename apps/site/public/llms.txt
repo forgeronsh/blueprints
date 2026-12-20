@@ -1,0 +1,11 @@
+# Blueprints
+
+> Isometric pixel scenes written as plain JSON files (`.bp`), drawn by one Rust engine compiled to WebAssembly: the same pixels in a page, on a server and in a Worker.
+
+- [Format](https://blueprint.forgeron.sh/format): the normative text of the `.bp` format, version 1.
+- [Schema](https://blueprint.forgeron.sh/schema/v1.json): the JSON Schema every file names in `$schema`.
+- [Library](https://blueprint.forgeron.sh/library): every part and assembly of the scene library, drawn.
+- [Playground](https://blueprint.forgeron.sh/viewer): edit a file and watch its scene play again.
+- [Source](https://github.com/forgeronsh/blueprints): the package `@forgeronsh/blueprints` (GitHub Packages), the engine, the docs.
+
+To make a scene: write a file with `"$schema": "https://blueprint.forgeron.sh/schema/v1.json"` and `"version": 1`, parts (prims `box`, `line`, `dot`, `label`, `rig`), assemblies of instances, and a scene with a `root`, a `camera` and `depth: "painter"`. Unknown keys are errors. Check it with `renderBlueprint(text)` from `@forgeronsh/blueprints/render`: it returns the SVG, or an error that names the faulty value by JSON Pointer.

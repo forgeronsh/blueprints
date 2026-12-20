@@ -1,2 +1,2 @@
 /// <reference types="astro/client" />
-/// <reference types="@forgeron/blueprint/bp" />
+/// <reference types="@forgeronsh/blueprints/bp" />

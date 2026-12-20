@@ -36,9 +36,9 @@ It replaced the engine of the site's lab (the former `apps/site/src/lab/engine.t
 
 Three entry points, each a layer:
 
-- `@forgeron/blueprint`: the core. Pure TypeScript, no DOM, no React, no `node:*`. Runs in a Worker, in Node at build time, in the browser.
-- `@forgeron/blueprint/dom`: `mount(canvas, scene, options)`, the canvas output (observers, animation loop, CSS variables); `mountField` (generator fields, WebGL) and `mountImage` (dithered images).
-- `@forgeron/blueprint/react`: `<Blueprint>` and the declarative blocks and filters.
+- `@forgeronsh/blueprints`: the core. Pure TypeScript, no DOM, no React, no `node:*`. Runs in a Worker, in Node at build time, in the browser.
+- `@forgeronsh/blueprints/dom`: `mount(canvas, scene, options)`, the canvas output (observers, animation loop, CSS variables); `mountField` (generator fields, WebGL) and `mountImage` (dithered images).
+- `@forgeronsh/blueprints/react`: `<Blueprint>` and the declarative blocks and filters.
 
 `.dependency-cruiser.cjs` holds the boundary: `blueprint-core-is-framework-free` forbids `src/core/` from importing `src/dom/`, `src/react/`, React or a Node module.
 

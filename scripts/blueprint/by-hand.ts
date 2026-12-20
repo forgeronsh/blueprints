@@ -1,4 +1,4 @@
-// The by-hand pass of the Blueprint conversion (docs/blueprint/engine.md §2, P3): a scene's
+// The by-hand pass of the Blueprint conversion (docs/engine.md §2, P3): a scene's
 // varying blocks, rewritten as prims bound to params that tracks drive, go back into its
 // `.bp` at the places the scene function draws them, so the painter's stable order is the
 // function's. A spec per scene below; the files it writes are then the source (the mechanical
@@ -6,12 +6,12 @@
 //   bun scripts/blueprint/by-hand.ts web mcp
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import type { Block } from "../../packages/blueprint/src";
-import type { BlueprintFile, Prim, Scene, Track } from "../../packages/blueprint/src/format";
-import { blockToPrim, writeBlueprint } from "../../packages/blueprint/src/format";
-import { evaluate } from "../../apps/site/src/illustrations/library/samples";
+import type { Block } from "../../packages/blueprints/src";
+import type { BlueprintFile, Prim, Scene, Track } from "../../packages/blueprints/src/format";
+import { blockToPrim, writeBlueprint } from "../../packages/blueprints/src/format";
+import { evaluate } from "../../packages/blueprints/test/reference/library/samples";
 
-const LIBRARY = "packages/libraries/blueprints";
+const LIBRARY = "packages/blueprints/scenes";
 /** Times at which a block's place in the list is checked. */
 const PROBES = [
   0,

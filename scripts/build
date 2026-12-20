@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+# Build: CI runs it in the `build` job, `scripts/check` locally.
+# What the build produces goes to dist/: CI keeps it as the run's artifact, and the release
+# workflow attests and publishes it. Here: the package as npm would receive it (a .tgz), after
+# the Rust crates compile and the site builds.
+set -eu
+cd "$(dirname "$0")/.."
+
+cargo build --workspace --locked
+
+# tsdown writes packages/blueprints/dist; astro builds apps/site.
+bunx moon run :build
+
+rm -rf dist
+mkdir -p dist
+bun scripts/stage-package.ts 0.0.0 target/stage
+(cd target/stage && npm pack --pack-destination ../../dist --silent)
+ls dist

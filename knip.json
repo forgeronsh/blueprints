@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/blueprint/*.ts"]
+    },
+    "packages/blueprints": {
+      "entry": ["test/**/*.test.ts", "test/browser/*.ts"],
+      "ignore": ["wasm/**"],
+      "ignoreDependencies": ["vite"]
+    },
+    "apps/site": {
+      "entry": ["scripts/check-links.ts"],
+      "ignoreDependencies": ["@astrojs/check"]
+    }
+  }
+}

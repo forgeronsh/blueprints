@@ -1,4 +1,4 @@
-import { library } from "@forgeron/libraries/blueprints";
+import { library } from "@forgeronsh/blueprints/scenes";
 import { describe, expect, it } from "vitest";
 import { assertDrawn, libraryParts } from "./parts";
 
