@@ -1,8 +1,9 @@
 import { Logo, PixelText } from "@forgeron/ui";
 
 /** The logo as the owner wants it everywhere: "forgeron / blueprints", the project in the pixel face. */
-// The pixel face of "blueprints" spans 11 rows (ascenders and the descender of p) where the wordmark spans 7: the same pixel size makes the same visual height.
-export function Brand({ size = 20 }: { size?: number }) {
+// The wordmark is 7 pixel rows tall at half the anvil's size; "blueprints" spans 11 rows (ascenders and
+// the descender of p). Sizes that are multiples of 14 keep both on whole screen pixels, so they stay crisp.
+export function Brand({ size = 28 }: { size?: number }) {
   return (
     <a href="/" className="bp-brand" aria-label="Forgeron Blueprints, home">
       <Logo variant="horizontal" size={size} />
@@ -13,7 +14,7 @@ export function Brand({ size = 20 }: { size?: number }) {
         text="blueprints"
         keepCase
         className="bp-word"
-        style={{ height: (size / 2) * (11 / 7) }}
+        style={{ height: (size / 14) * 11 }}
       />
     </a>
   );
