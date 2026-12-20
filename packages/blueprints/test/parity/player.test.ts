@@ -20,7 +20,8 @@ import { readBlueprint } from "../../src/format/index";
 import type { BlueprintFile } from "../../src/format/types";
 
 const repo = new URL("../../../../", import.meta.url);
-const SLACK = 3;
+// Budgets are for a quiet M4; a shared CI runner is several times slower, so it gets more room.
+const SLACK = process.env.CI ? 10 : 3;
 const results: Record<string, { p50: number; p95: number; budget: number; unit: "ms" }> = {};
 const colors = resolvePalette(plan().colors);
 

@@ -17,7 +17,8 @@ import type { BlueprintFile } from "../../src/format/types";
 import { fit } from "../../src/index";
 
 const repo = new URL("../../../../", import.meta.url);
-const SLACK = 3;
+// Budgets are for a quiet M4; a shared CI runner is several times slower, so it gets more room.
+const SLACK = process.env.CI ? 10 : 3;
 const results: Record<string, { p50: number; p95: number; budget: number; unit: "ms" }> = {};
 
 function measure(run: () => void, n = 120): { p50: number; p95: number } {
