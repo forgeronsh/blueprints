@@ -505,3 +505,9 @@ main {
     width: 100%;
   }
 }
+
+/* The shared header and footer follow the width of the page's content. */
+:root {
+  --site-w: 1280px;
+  --site-pad: 0px;
+}
