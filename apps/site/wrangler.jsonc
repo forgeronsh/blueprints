@@ -3,7 +3,12 @@
   "name": "forgeron-blueprint",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "blueprint.forgeron.sh", "custom_domain": true }],
+  // The zone has a wildcard route (*.forgeron.sh/*) to the Forgeron Cloud dispatcher, which wins over
+  // a custom domain alone: the site also needs its own, more specific route (as icons, font and ui).
+  "routes": [
+    { "pattern": "blueprint.forgeron.sh", "custom_domain": true },
+    { "pattern": "blueprint.forgeron.sh/*", "zone_name": "forgeron.sh" },
+  ],
   // Production is blueprint.forgeron.sh (a release of @forgeronsh/blueprints). A pull request uploads a
   // version that is not deployed and answers on its own preview URL.
   "workers_dev": false,
