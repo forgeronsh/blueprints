@@ -12,6 +12,6 @@ export default defineConfig({
   // `blueprint()`: imports of `*.bp` files, compiled to SceneBin at build time (`?compiled`).
   vite: {
     plugins: [blueprint()],
-    ssr: { noExternal: ["@forgeron/ui", "@forgeron/icons", "@forgeronsh/blueprints"] },
+    ssr: { noExternal: ["@forgeron/ui", "@forgeronsh/blueprints"] },
   },
 });
