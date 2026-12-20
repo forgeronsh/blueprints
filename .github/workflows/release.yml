@@ -114,13 +114,14 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           NODE_AUTH_TOKEN: ${{ github.token }}
         working-directory: ${{ runner.temp }}/stage
-        run: |
+        run: | # zizmor: ignore[use-trusted-publishing]
           set -euo pipefail
           echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" > "$RUNNER_TEMP/npmrc"
           if [ "$DRY_RUN" = "true" ]; then
             npm publish --dry-run --userconfig "$RUNNER_TEMP/npmrc"
             echo "Dry run: nothing was published." >> "$GITHUB_STEP_SUMMARY"
           else
+            # GitHub Packages has no trusted publishing: the workflow token is the credential.
             npm publish --userconfig "$RUNNER_TEMP/npmrc"
           fi
 

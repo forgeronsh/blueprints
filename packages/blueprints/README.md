@@ -48,7 +48,9 @@ An animated scene is a function of `{ t, active }` that returns data: `examples.
 | `@forgeronsh/blueprints/engine` | the Rust core: `initBlueprint`, immediate mode (`EngineHandle`), scenes from a SceneBin (`EngineScene`), `createScene`, `loadScene` (a compiled scene)                                           | anywhere: no DOM, no React, no `node:*` |
 | `@forgeronsh/blueprints/format` | the `.bp` format: types, schema, `readBlueprint`, `flatten`, `writeBlueprint`, `writeSceneBin`, `compileBlueprint`, the converter ([`docs/format.md`](../../docs/format.md)) | anywhere: no DOM, no React, no `node:*` |
 | `@forgeronsh/blueprints/react`  | `<Blueprint>` and the marker components                                                                                                                                                          | server (SVG) and browser (canvas)       |
-| `@forgeronsh/blueprints/vite`   | `blueprint()`: Vite, Astro and Vitest import `*.bp` files, `?compiled` as SceneBin bytes built at build time (Node)                                                                              |
-| `@forgeronsh/blueprints/bp`     | types only: the `*.bp` and `*.bp?compiled` modules (`/// <reference types>`)                                                                                                                     |
+| `@forgeronsh/blueprints/vite`   | `blueprint()`: Vite, Astro and Vitest import `*.bp` files, `?compiled` as SceneBin bytes built at build time (Node)                                                                              | Node (build) |
+| `@forgeronsh/blueprints/render` | `renderBlueprint(text, options)`: a `.bp` text in, a validated SVG out | anywhere, once the engine is started |
+| `@forgeronsh/blueprints/scenes` | the scene library (`.bp` files, loaded on demand) and `scenes/*.bp` | bundlers (`import.meta.glob`) |
+| `@forgeronsh/blueprints/bp`     | types only: the `*.bp` and `*.bp?compiled` modules (`/// <reference types>`)                                                                                                                     | types only |
 
 The scene is rasterised at the final low resolution before any filter runs, and every pixel keeps its material: dither shades faces only, never an edge or a letter.

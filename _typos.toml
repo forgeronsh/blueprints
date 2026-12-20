@@ -1,6 +1,8 @@
 # Spelling exceptions: words that are right in this repository.
 [default.extend-identifiers]
 iy = "iy"
+iz = "iz"
+caf = "caf"
 
 [files]
-extend-exclude = ["LICENSE", "bun.lock", "Cargo.lock"]
+extend-exclude = ["LICENSE", "bun.lock", "Cargo.lock", "**/golden.json", "**/wasm/**"]
