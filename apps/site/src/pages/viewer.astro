@@ -1,27 +1,16 @@
 ---
 import Layout from "../components/Layout.astro";
-import Viewer from "../islands/Viewer";
 ---
 
+<!-- The old address of the playground: kept, with its ?file= query. -->
 <Layout
-  title="Playground — Blueprint"
-  description="Edit a .bp file and watch its scene play again as you type."
-  page="viewer"
+  title="Playground | Blueprints"
+  description="The playground moved to /playground."
+  page="none"
 >
-  <header class="rail sec-head">
-    <span class="sec-index">0.3</span>
-    <div class="sec-title">
-      <h1 class="f-title f-h2">Playground</h1>
-      <p class="t-lead">
-        Pick a file of the library or drop your own, edit its text, and the scene plays again as you type. Errors are shown as the reader reports them.
-      </p>
-    </div>
-    <div class="sec-meta t-mono">
-      <div>Nothing leaves this page</div>
-      <div>@forgeronsh/blueprints</div>
-    </div>
-  </header>
-  <section class="rail bp-viewer" aria-label="Viewer">
-    <Viewer client:only="react" />
-  </section>
+  <meta http-equiv="refresh" content="0; url=/playground" slot="head" />
+  <p class="bp-band">The playground is at <a href="/playground">/playground</a>.</p>
+  <script is:inline>
+    location.replace("/playground" + location.search + location.hash);
+  </script>
 </Layout>

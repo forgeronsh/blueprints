@@ -8,7 +8,15 @@ tasks:
     preset: server
   build:
     command: astro build
-    inputs: ["src/**/*", "public/**/*", "astro.config.ts", "package.json", "/docs/format.md"]
+    inputs:
+      [
+        "src/**/*",
+        "public/**/*",
+        "astro.config.ts",
+        "package.json",
+        "/docs/format.md",
+        "/docs/white-paper.md",
+      ]
     outputs: ["dist"]
 
   # `tsc` does not read `.astro` files: `astro check` type-checks them along with the TypeScript, after
@@ -24,6 +32,7 @@ tasks:
         "astro.config.ts",
         "package.json",
         "/docs/format.md",
+        "/docs/white-paper.md",
       ]
 
   # The built site: every internal link and anchor resolves, the schema is served.

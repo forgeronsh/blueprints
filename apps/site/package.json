@@ -14,8 +14,7 @@
   "dependencies": {
     "@astrojs/react": "7.1.10",
     "@blueprints/tsconfig": "workspace:*",
-    "@forgeron/icons": "https://github.com/forgeronsh/ui/releases/download/icons-v0.1.1/forgeron-icons-0.1.1.tgz",
-    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.5.0/forgeron-ui-0.5.0.tgz",
+    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.5.1/forgeron-ui-0.5.1.tgz",
     "@forgeronsh/blueprints": "workspace:*",
     "astro": "7.5.1",
     "react": "19.3.1",

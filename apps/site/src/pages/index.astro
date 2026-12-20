@@ -1,119 +1,100 @@
 ---
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CopyBlock, Eyebrow, Tag, Title } from "@forgeron/ui";
+import { Band } from "../components/Band";
+import { Changelog } from "../components/Changelog";
 import Layout from "../components/Layout.astro";
-import { exampleStillAsync, exampleText, libraryCounts } from "../lib/home";
+import { SceneCard } from "../components/SceneCard";
+import { Wont } from "../components/Wont";
+import Editor from "../islands/Editor";
+import Explorer from "../islands/Explorer";
+import Hero from "../islands/Hero";
+import { HOME_FILES, libraryEntries } from "../lib/library";
 
-const counts = await libraryCounts();
-const example = await exampleStillAsync();
-const text = exampleText();
+const entries = await libraryEntries();
+const moving = entries.filter((e) => e.moves).length;
+const cards = HOME_FILES.map((n) => entries.find((e) => e.name === n)).filter((e) => e !== undefined);
 
 const facts = [
-  ["Parts", "Prims in a part's own frame: box, line, dot, label and rig (wheel, arm, fan…). Params make them move."],
-  ["Assemblies", "Instances of parts and assemblies: placed, turned by quarter turns, scaled, snapped by sockets."],
-  ["Scenes", "An assembly with a camera (four iso views), vars from the page, timelines and state machines."],
-  ["One core", "A Rust engine in WebAssembly draws every frame: in the page, in the viewer, and at build time as SVG."],
+  ["Engine", "Rust, in WebAssembly"],
+  ["Library", `${entries.length} files`],
+  ["Licence", "Apache-2.0"],
+  ["Status", "Experimental"],
+] as const;
+
+const models = [
+  ["A schema", "Every file names /schema/v1.json. An editor completes it; a wrong value comes back with its JSON Pointer, the message a model needs to fix its own output.", "/schema/v1.json"],
+  ["llms.txt", "The links a model should read and the three lines that make a file, at the root of the site.", "/llms.txt"],
+  ["A Claude skill", "How to build a scene bottom up and check it by drawing it. Copy it into a project's .claude/skills.", ".claude/skills/blueprints"],
 ] as const;
 ---
 
 <Layout
-  title="Blueprint — isometric pixel scenes as data"
-  description="Blueprint is a JSON format for isometric pixel scenes: parts, assemblies and scenes, drawn by one Rust core in WebAssembly. The format, its schema, the part library and a viewer."
+  title="Blueprints: isometric pixel scenes, written as text"
+  description="Blueprints is a small file format and one Rust engine in WebAssembly for isometric pixel scenes: write a scene as JSON, or let a model write it. A Forgeron Labs experiment."
   page="home"
 >
-  <section class="rail bp-hero">
-    <div class="bp-hero-copy">
-      <span class="tag"><b>.bp</b> format v1</span>
-      <h1 class="f-title f-h1">Blueprint</h1>
-      <p class="t-lead">
-        Isometric pixel scenes, written as data. One JSON file holds Parts, Assemblies and Scenes; one
-        engine draws them, frame by frame in the page and as static SVG at build time.
+  <section class="bp-hero">
+    <div class="fg-b-col bp-hero-copy">
+      <Eyebrow>A Forgeron Labs experiment</Eyebrow>
+      <Title as="h1" size="h2">Isometric pixel scenes, written as text.</Title>
+      <p class="fg-muted bp-lead">
+        Blueprints is a small file format and one Rust engine in WebAssembly. Write a scene as JSON, or let a model write it: the same pixels come out in a page and on a server.
       </p>
-      <div class="bp-actions">
-        <a class="btn btn-primary" href="/format"><span class="sq"></span>Read the format</a>
-        <a class="btn" href="/library">Browse parts</a>
-        <a class="btn" href="/viewer">Open the viewer</a>
+      <CopyBlock label="Install the package" prefix="$" value="bun add @forgeronsh/blueprints" />
+      <div class="fg-b-row bp-gap8">
+        <Button variant="primary" href="/playground">Open the playground</Button>
+        <Button href="/format">Read the format</Button>
       </div>
-      <dl class="bp-stats t-mono">
-        <div><dt class="dim">Files</dt><dd>{counts.files}</dd></div>
-        <div><dt class="dim">Parts</dt><dd>{counts.parts}</dd></div>
-        <div><dt class="dim">Assemblies</dt><dd>{counts.assemblies}</dd></div>
-        <div><dt class="dim">Scenes</dt><dd>{counts.scenes}</dd></div>
+      <dl class="bp-facts">
+        {facts.map(([k, v]) => (
+          <div><dt class="fg-faint">{k}</dt><dd>{v}</dd></div>
+        ))}
       </dl>
     </div>
-    <figure class="bp-hero-art ticks">
-      <canvas
-        data-live="host-servers"
-        role="img"
-        aria-label="A room of server racks, its lights blinking, played live by the Blueprint engine"
-      ></canvas>
-      <figcaption class="t-mono dim">
-        <span>host-servers.bp</span><span class="bp-live"><span class="led ok"></span>live</span>
-      </figcaption>
-    </figure>
+    <Hero client:load />
   </section>
 
-  <div class="rail spacer t-mono dim"><span>/01 → In a few lines</span><span>JSON · no code</span></div>
+  <Band title="One file, one picture" lead="This is a whole file. Change a number, a size, an ink: the scene plays again as you type. A mistake comes back with the reader's own message. Nothing leaves the page.">
+    <Editor client:visible />
+  </Band>
 
-  <section class="rail bento bp-facts" aria-label="The format in a few lines">
-    {
-      facts.map(([title, body], i) => (
-        <article class="cell c3">
-          <div class="copy">
-            <span class="t-mono accent">0{i + 1}</span>
-            <h2 class="t-title">{title}</h2>
-            <p class="t-small">{body}</p>
-          </div>
-        </article>
-      ))
-    }
-  </section>
+  <Band title="How a scene is built" lead="Four ideas, from the smallest. Each step is a real file, drawn by the engine.">
+    <Explorer client:visible />
+  </Band>
 
-  <div class="rail spacer t-mono dim"><span>/02 → A whole file</span><span>example.bp</span></div>
-
-  <section class="rail bp-example" aria-label="A whole file and its picture">
-    <pre class="bp-code t-code"><code>{text}</code></pre>
-    <figure class="bp-example-art ticks">
-      <div class="bp-svg" set:html={example.svg} />
-      <figcaption class="t-mono dim">
-        <span>scene rack · t = 0.6 s · drawn at build time</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <div class="rail spacer t-mono dim"><span>/03 → Validate your files</span><span>JSON Schema 2020-12</span></div>
-
-  <section class="rail bp-schema" aria-label="The schema">
-    <div class="bp-schema-copy">
-      <h2 class="f-title f-h3">The schema</h2>
-      <p class="t-small">
-        Every <code>.bp</code> file names its schema in <code>$schema</code>. Editors that read JSON
-        Schema complete and check the file as you type; in VS Code, tell it that <code>.bp</code> is
-        JSON.
-      </p>
-      <a class="btn btn-sm" href="/schema/v1.json">/schema/v1.json</a>
+  <Band
+    title="The library"
+    lead={`${entries.length} files written for Forgeron's pages: stacks, pipelines, gateways, a village of servers. ${moving} of them move.`}
+  >
+    <Button slot="aside" size="sm" href="/library">See all {entries.length}</Button>
+    <div class="bp-grid4">
+      {cards.map((entry) => <SceneCard entry={entry} />)}
     </div>
-    <pre class="bp-code t-code"><code>{`// .vscode/settings.json
-{
-  "files.associations": { "*.bp": "json" }
-}
+  </Band>
 
-// first line of every file
-"$schema": "https://blueprint.forgeron.sh/schema/v1.json"`}</code></pre>
-  </section>
+  <Band title="Written by people and by models" lead="The format is plain and validated, so a model can write a scene, check it and fix it on its own.">
+    <div class="bp-grid3">
+      {models.map(([t, d, p]) => (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t}</CardTitle>
+            <CardDescription>{d}</CardDescription>
+          </CardHeader>
+          <CardContent><Tag>{p}</Tag></CardContent>
+        </Card>
+      ))}
+    </div>
+    <pre class="bp-code fg-mono">{`import { renderBlueprint } from "@forgeronsh/blueprints/render";
+
+const { svg, drawn } = await renderBlueprint(text, { scene: "main", t: 1.2 });
+// drawn === 0: the scene is empty, which a model should treat as a mistake`}</pre>
+  </Band>
+
+  <Band title="Lab notes" lead="Blueprints is an experiment of Forgeron Labs. It moves fast and says what it will not do.">
+    <Button slot="aside" size="sm" href="/notes">All notes</Button>
+    <div class="bp-split">
+      <Changelog compact />
+      <Wont />
+    </div>
+  </Band>
 </Layout>
-
-<script>
-  import { dither, initBlueprint, pixelate } from "@forgeronsh/blueprints";
-  import { playCompiled } from "@forgeronsh/blueprints/dom";
-  import servers from "@forgeronsh/blueprints/scenes/host-servers.bp?compiled";
-
-  // The palette is the page's: the default one reads --bg, --ink, --accent… from the CSS.
-  const canvas = document.querySelector<HTMLCanvasElement>("canvas[data-live]");
-  if (canvas)
-    void initBlueprint().then(() =>
-      playCompiled(
-        canvas,
-        { compiled: servers, scene: "host-servers" },
-        { filters: [pixelate(2), dither({ matrix: 4 })], fill: 0.8 },
-      ),
-    );
-</script>
