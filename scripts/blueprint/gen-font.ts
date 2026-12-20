@@ -1,7 +1,7 @@
 // Writes crates/fg-blueprint/src/font.rs from packages/font/src/index.ts.
 //   bun scripts/blueprint/gen-font.ts
 import { writeFileSync } from "node:fs";
-import { fontRust } from "../../packages/blueprint/src/engine/codegen";
+import { fontRust } from "../../packages/blueprints/src/engine/codegen";
 
 const target = new URL("../../crates/fg-blueprint/src/font.rs", import.meta.url);
 writeFileSync(target, fontRust());

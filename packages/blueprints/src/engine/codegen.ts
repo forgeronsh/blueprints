@@ -23,7 +23,7 @@ const snake = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toUp
 
 export function layoutRust(): string {
   const out: string[] = [
-    HEADER("packages/blueprint/src/engine/layout.ts", "scripts/blueprint/gen-layout.ts"),
+    HEADER("packages/blueprints/src/engine/layout.ts", "scripts/blueprint/gen-layout.ts"),
     "//! Word offsets of the SceneBin and packed block records, and the codes of their enumerated words.\n",
     `pub const SCENE_MAGIC: u32 = 0x${SCENE_MAGIC.toString(16)};`,
     `pub const BLOCKS_MAGIC: u32 = 0x${BLOCKS_MAGIC.toString(16)};`,

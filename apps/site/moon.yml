@@ -1,5 +1,4 @@
-# `apps/blueprint` and `packages/blueprint` share a folder name: this project takes its own id.
-id: "blueprint-site"
+id: "site"
 language: typescript
 tags: ["layer-docs"]
 
@@ -9,8 +8,7 @@ tasks:
     preset: server
   build:
     command: astro build
-    inputs:
-      ["src/**/*", "public/**/*", "astro.config.ts", "package.json", "/docs/blueprint/format.md"]
+    inputs: ["src/**/*", "public/**/*", "astro.config.ts", "package.json", "/docs/format.md"]
     outputs: ["dist"]
 
   # `tsc` does not read `.astro` files: `astro check` type-checks them along with the TypeScript, after
@@ -25,7 +23,7 @@ tasks:
         "tsconfig.json",
         "astro.config.ts",
         "package.json",
-        "/docs/blueprint/format.md",
+        "/docs/format.md",
       ]
 
   # The built site: every internal link and anchor resolves, the schema is served.

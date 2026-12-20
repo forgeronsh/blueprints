@@ -2,8 +2,8 @@
  * What the home page computes at build time: the example file drawn by the engine, and the size
  * of the library. Node only, like `parts.ts`.
  */
-import { formatJson, readBlueprint, type BlueprintFile } from "@forgeron/blueprint/format";
-import { library } from "@forgeron/libraries/blueprints";
+import { formatJson, readBlueprint, type BlueprintFile } from "@forgeronsh/blueprints/format";
+import { library } from "@forgeronsh/blueprints/scenes";
 import { EXAMPLE } from "./example";
 import { drawStill, type Still } from "./parts";
 

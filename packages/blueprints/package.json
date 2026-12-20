@@ -1,39 +1,91 @@
 {
-  "name": "@forgeron/blueprint",
+  "name": "@forgeronsh/blueprints",
   "version": "0.0.0",
-  "private": true,
+  "description": "Isometric pixel scenes with their own format and engine",
+  "homepage": "https://blueprint.forgeron.sh",
   "license": "Apache-2.0",
-  "type": "module",
-  "sideEffects": [
-    "*.css"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forgeronsh/blueprints.git",
+    "directory": "packages/blueprints"
+  },
+  "files": [
+    "dist",
+    "scenes",
+    "schema",
+    "wasm"
   ],
+  "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./dom": "./src/dom/index.ts",
     "./engine": "./src/engine/index.ts",
     "./format": "./src/format/index.ts",
     "./react": "./src/react/index.ts",
+    "./render": "./src/render-file.ts",
     "./bp": {
       "types": "./src/bp.d.ts"
     },
     "./vite": "./src/vite.ts",
-    "./canvas": "./src/canvas/index.ts",
-    "./canvas.css": "./src/canvas/viewer.css"
+    "./scenes": "./scenes/index.ts",
+    "./scenes/*": "./scenes/*",
+    "./schema/blueprint.v1.json": "./schema/blueprint.v1.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./dom": {
+        "types": "./dist/dom/index.d.ts",
+        "default": "./dist/dom/index.js"
+      },
+      "./engine": {
+        "types": "./dist/engine/index.d.ts",
+        "default": "./dist/engine/index.js"
+      },
+      "./format": {
+        "types": "./dist/format/index.d.ts",
+        "default": "./dist/format/index.js"
+      },
+      "./react": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.js"
+      },
+      "./render": {
+        "types": "./dist/render/index.d.ts",
+        "default": "./dist/render/index.js"
+      },
+      "./bp": {
+        "types": "./dist/bp.d.ts"
+      },
+      "./vite": {
+        "types": "./dist/vite.d.ts",
+        "default": "./dist/vite.js"
+      },
+      "./scenes": "./scenes/index.ts",
+      "./scenes/*": "./scenes/*",
+      "./schema/blueprint.v1.json": "./schema/blueprint.v1.json",
+      "./package.json": "./package.json"
+    },
+    "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "@forgeron/canvas": "workspace:*",
-    "@forgeron/font": "workspace:*",
-    "@forgeron/icons": "workspace:*",
-    "@forgeron/shaders": "workspace:*",
-    "@forgeron/ui": "workspace:*"
+    "@forgeron/font": "https://github.com/forgeronsh/ui/releases/download/font-v0.1.1/forgeron-font-0.1.1.tgz",
+    "@forgeron/shaders": "https://github.com/forgeronsh/ui/releases/download/shaders-v0.1.0/forgeron-shaders-0.1.0.tgz"
   },
   "devDependencies": {
-    "@forgeron/tsconfig": "workspace:*",
+    "@blueprints/tsconfig": "workspace:*",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "jsdom": "30.1.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.10",
+    "vite": "8.3.5"
   },
   "peerDependencies": {
     "react": "19.3.1"

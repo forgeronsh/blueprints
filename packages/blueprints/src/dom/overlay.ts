@@ -1,5 +1,5 @@
 /**
- * The DOM overlay of a played scene (docs/blueprint/engine.md §3, "DOM overlay, accessibility
+ * The DOM overlay of a played scene (docs/engine.md §3, "DOM overlay, accessibility
  * and input"): the canvas becomes an image named by the scene's title and description, and its
  * labels a visually hidden list beside it, so assistive technology reads what the pixels say.
  * Legends stay the page's own DOM, driven by `on("active")`.

@@ -1,5 +1,5 @@
 /* blueprint.forgeron.sh: the pages on top of lab.css; the viewer brings its own styles from
-   @forgeron/blueprint/canvas, @forgeron/canvas and @forgeron/ui. */
+   @forgeron/ui. */
 
 .skip {
   position: absolute;
@@ -442,5 +442,78 @@ main > .rail {
   /* The schema is one click away from the home and format pages. */
   .nav-cta {
     display: none;
+  }
+}
+
+.bp-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+}
+.bp-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  font-size: 12px;
+}
+.bp-editor-bar select {
+  font: inherit;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line, currentColor);
+  padding: 4px 6px;
+}
+.bp-editor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.bp-editor-text {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line, currentColor);
+  padding: 12px;
+  tab-size: 2;
+}
+.bp-editor-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line, currentColor);
+  min-height: 320px;
+}
+.bp-editor-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bp-editor-error {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  margin: 0;
+  padding: 8px;
+  background: var(--bg);
+  color: var(--alert, #e5484d);
+  border: 1px solid currentColor;
+  white-space: pre-wrap;
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  .bp-editor-body {
+    grid-template-columns: 1fr;
+  }
+  .bp-editor-text {
+    height: 320px;
   }
 }

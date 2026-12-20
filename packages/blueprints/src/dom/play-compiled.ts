@@ -1,6 +1,6 @@
 /**
  * `playCompiled`: `play` for a page whose scenes were compiled at build time (an import of
- * `x.bp?compiled`, `@forgeron/blueprint/vite`) or are scene functions. It loads the SceneBin as
+ * `x.bp?compiled`, `@forgeronsh/blueprints/vite`) or are scene functions. It loads the SceneBin as
  * it is: the page ships neither the `.bp` JSON nor the format's reader and SceneBin writer.
  */
 import { BlueprintError } from "../core/blocks";

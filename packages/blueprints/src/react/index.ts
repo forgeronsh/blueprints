@@ -1,4 +1,4 @@
-// @forgeron/blueprint/react: <Blueprint> and the declarative blocks and filters.
+// @forgeronsh/blueprints/react: <Blueprint> and the declarative blocks and filters.
 export { Blueprint, type BlueprintProps } from "./Blueprint";
 export {
   Box,

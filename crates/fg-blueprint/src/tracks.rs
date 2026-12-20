@@ -1,4 +1,4 @@
-//! Tracks: what a timeline drives, evaluated on its clock into channel values (docs/blueprint/
+//! Tracks: what a timeline drives, evaluated on its clock into channel values (docs/
 //! engine.md §2, "Timeline"). Eases, key interpolation and paths are written once here; the
 //! values land in `Overrides` (instance channels) or in the root scope (the scene's own params).
 

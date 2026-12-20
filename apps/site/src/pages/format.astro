@@ -1,9 +1,9 @@
 ---
-import { compiledContent, getHeadings } from "../../../../docs/blueprint/format.md";
+import { compiledContent, getHeadings } from "../../../../docs/format.md";
 import Layout from "../components/Layout.astro";
 import { rewriteDocLinks } from "../lib/doc-links";
 
-// The normative text, rendered from docs/blueprint/format.md as it is in the repository: this page
+// The normative text, rendered from docs/format.md as it is in the repository: this page
 // adds the table of contents and nothing else, so the two never disagree.
 const html = rewriteDocLinks(await compiledContent());
 const toc = getHeadings().filter((h) => h.depth === 2 || h.depth === 3);

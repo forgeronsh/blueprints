@@ -1,5 +1,5 @@
 /**
- * The Rust core (`crates/fg-blueprint`, built into `packages/blueprint/wasm/`) seen from
+ * The Rust core (`crates/fg-blueprint`, built into `packages/blueprints/wasm/`) seen from
  * TypeScript: loading the module, immediate mode (a block list rasterised in one call), and
  * scenes loaded from a SceneBin. One instance of the module serves every caller; each scene or
  * immediate renderer is a handle with its own buffers.
@@ -55,7 +55,9 @@ export function engineMemory(): WebAssembly.Memory {
     // A path made by hand: under jsdom the global `URL` is jsdom's, which resolves a file URL
     // against http://localhost and which `fs` refuses.
     const here = decodeURIComponent(import.meta.url.slice("file://".length));
-    const root = here.slice(0, here.lastIndexOf("/src/engine/"));
+    // From the sources (`src/engine/`) or from the published bundle (`dist/`): one level of the package.
+    const cut = here.lastIndexOf("/src/engine/");
+    const root = here.slice(0, cut >= 0 ? cut : here.lastIndexOf("/dist/"));
     initBlueprintSync(fs.readFileSync(`${root}/wasm/fg_blueprint_bg.wasm`));
   }
   return output!.memory;
@@ -186,7 +188,7 @@ export class EngineHandle {
   }
 }
 
-/** A scene loaded from a SceneBin (`writeSceneBin` of `@forgeron/blueprint/format`). */
+/** A scene loaded from a SceneBin (`writeSceneBin` of `@forgeronsh/blueprints/format`). */
 export class EngineScene extends EngineHandle {
   static load(sceneBin: Uint8Array): EngineScene {
     engineMemory();

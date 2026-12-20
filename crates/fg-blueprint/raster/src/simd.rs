@@ -1,9 +1,9 @@
 //! WebAssembly SIMD (`simd128`) kernels of the per-pixel passes: shading and paint, 16 pixels at
-//! a time (docs/blueprint/engine.md, "SIMD and size notes"). Each one computes exactly what the
+//! a time (docs/engine.md, "SIMD and size notes"). Each one computes exactly what the
 //! scalar loop beside it does, bit for bit: integer lanes, and float compares only where the
 //! compared values are exact in `f32` (no arithmetic on floats at all). The scalar loops stay
 //! the reference: native builds and tests run them, and `self_test` (exported by the test module,
-//! run by `packages/blueprint/test/parity/simd.test.ts`) compares both under WebAssembly.
+//! run by `packages/blueprints/test/parity/simd.test.ts`) compares both under WebAssembly.
 
 use core::arch::wasm32::*;
 

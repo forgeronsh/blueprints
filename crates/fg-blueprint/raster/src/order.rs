@@ -58,7 +58,7 @@ pub fn painter_order(
 /// A stable sort (`before(a, b)`: `a` goes strictly before `b`): the natural runs of `v` merged
 /// two by two. On a consistent order every stable sort gives the same result as `sort_by` (and as
 /// `Array.prototype.sort`); this one is a few hundred bytes of WebAssembly where the standard
-/// library's sort is 6 KB (docs/blueprint/engine.md, "SIMD and size notes").
+/// library's sort is 6 KB (docs/engine.md, "SIMD and size notes").
 pub fn merge_sort<T: Copy>(v: &mut Vec<T>, before: impl Fn(&T, &T) -> bool) {
     let n = v.len();
     let mut runs: Vec<usize> = vec![0];

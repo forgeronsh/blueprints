@@ -3,7 +3,7 @@ tags: ["layer-design"]
 
 tasks:
   # Every suite, with the parity of the Rust core against the TypeScript reference and its perf
-  # budgets (test/, under Node). Uses the committed module (packages/blueprint/wasm/): no Rust.
+  # budgets (test/, under Node). Uses the committed module (packages/blueprints/wasm/): no Rust.
   test:
     command: vitest run --config vitest.config.ts
     inputs:
@@ -12,7 +12,7 @@ tasks:
         "test/**/*",
         "wasm/**/*",
         "vitest.config.ts",
-        "/apps/site/src/illustrations/**/*",
+        "/packages/blueprints/test/reference/**/*",
       ]
   # The presenters in headless Chrome (chrome-headless-shell of Playwright's cache, or CHROME):
   # WebGL2 `readPixels` equals the 2D presenter's RGBA for ten scenes.
@@ -24,5 +24,10 @@ tasks:
         "test/browser/**/*",
         "wasm/**/*",
         "/scripts/blueprint/check-presenters.ts",
-        "/apps/site/src/illustrations/**/*",
+        "/packages/blueprints/test/reference/**/*",
       ]
+  # The published files: tsdown writes dist/ (the workspace keeps reading src/).
+  build:
+    command: tsdown
+    inputs: ["src/**/*", "tsconfig.json", "tsdown.config.ts", "package.json"]
+    outputs: ["dist"]

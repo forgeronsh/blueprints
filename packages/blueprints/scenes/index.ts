@@ -1,11 +1,11 @@
 /**
  * The Blueprint library: the site's scenes as `.bp` files (this folder, `control/` included),
  * read by the site, the UI gallery and the parity tests. A file is imported by its path, through
- * `@forgeron/blueprint/vite`:
+ * `@forgeronsh/blueprints/vite`:
  *
- *   import file from "@forgeron/libraries/blueprints/erp-village.bp";             // as written
- *   import compiled from "@forgeron/libraries/blueprints/erp-village.bp?compiled"; // SceneBin
- *   import meta from "@forgeron/libraries/blueprints/control/stack6.bp?meta";      // no bytes
+ *   import file from "@forgeronsh/blueprints/scenes/erp-village.bp";             // as written
+ *   import compiled from "@forgeronsh/blueprints/scenes/erp-village.bp?compiled"; // SceneBin
+ *   import meta from "@forgeronsh/blueprints/scenes/control/stack6.bp?meta";      // no bytes
  *
  * `library` lists the top-level files (not `control/`) as text, each loaded on demand: a module
  * per file, so a page fetches only what it opens, and no Blueprint plugin is needed to list them.

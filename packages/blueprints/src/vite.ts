@@ -1,5 +1,5 @@
 /**
- * `@forgeron/blueprint/vite`: imports of Blueprint files (`*.bp`, JSON) for Vite, Astro and
+ * `@forgeronsh/blueprints/vite`: imports of Blueprint files (`*.bp`, JSON) for Vite, Astro and
  * Vitest. Node only (it reads files); the package's other entries stay neutral.
  *
  * - `import file from "./scene.bp"`: the file as written, like a JSON import (tools, tests).
@@ -10,7 +10,7 @@
  * - `import meta from "./scene.bp?meta"`: the same without the bytes (`BlueprintMeta`): what a page
  *   reads of a scene a worker plays (its camera, scope, machines' states).
  *
- * Types: `/// <reference types="@forgeron/blueprint/bp" />`.
+ * Types: `/// <reference types="@forgeronsh/blueprints/bp" />`.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";

@@ -1,7 +1,7 @@
-// Builds crates/fg-blueprint for the browser, Node and Workers into packages/blueprint/wasm/ (the
+// Builds crates/fg-blueprint for the browser, Node and Workers into packages/blueprints/wasm/ (the
 // built module is committed, D-150: the site and TypeScript-only contributors need no Rust), and
 // the test module, the same with the "debug" feature (`describe`, `flat_blocks`), into
-// packages/blueprint/wasm/debug/ (committed too: the contract tests read it).
+// packages/blueprints/wasm/debug/ (committed too: the contract tests read it).
 //   bun scripts/blueprint/build-wasm.ts           build and write both
 //   bun scripts/blueprint/build-wasm.ts --check   build, and fail unless both are byte-identical
 // Needs the toolchain of `rust-toolchain.toml` (rustup, with its wasm target), `wasm-bindgen` at
@@ -53,7 +53,7 @@ const wasmOpt = tool("wasm-opt");
 // SIMD (`simd128`, every current browser: Chrome 91, Firefox 89, Safari 16.4) for the raster's
 // SIMD kernels (`fg-blueprint-raster`'s `simd`), and no auto-vectorisation: it made the module
 // 1.2 KB larger for no measured speed, and only the kernels, checked against the scalar code,
-// use vectors (docs/blueprint/engine.md, "SIMD and size notes"). Here only, not in a
+// use vectors (docs/engine.md, "SIMD and size notes"). Here only, not in a
 // `.cargo/config.toml`: native tests and clippy stay scalar.
 const rustflags = [
   `--remap-path-prefix=${root}=/forgeron`,
@@ -156,5 +156,5 @@ function build(name: string, features: string, rel: string): void {
   }
 }
 
-build("shipped", "wasm", "packages/blueprint/wasm");
-build("debug", "wasm debug", "packages/blueprint/wasm/debug");
+build("shipped", "wasm", "packages/blueprints/wasm");
+build("debug", "wasm debug", "packages/blueprints/wasm/debug");

@@ -1,11 +1,11 @@
-// The presenters in headless Chrome (docs/blueprint/engine.md, P3): for ten scenes, the WebGL2
+// The presenters in headless Chrome (docs/engine.md, P3): for ten scenes, the WebGL2
 // presenter's `readPixels` equals the 2D presenter's RGBA, byte for byte, and a fifth WebGL2
 // presenter is refused. Bundles `presenters.page.ts`, serves it with the module on a free port
 // (never 5181), runs chrome-headless-shell (CHROME overrides it) and fails on any difference.
 //   bun scripts/blueprint/check-presenters.ts   (or moon run blueprint:presenters)
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { evaluate } from "../../apps/site/src/illustrations/library/samples";
+import { evaluate } from "../../packages/blueprints/test/reference/library/samples";
 
 const root = new URL("../../", import.meta.url).pathname;
 const chrome =
@@ -37,12 +37,12 @@ const cases = [
     name,
     width: 212,
     height: 139,
-    file: JSON.parse(readFileSync(`${root}packages/libraries/blueprints/${name}.bp`, "utf8")),
+    file: JSON.parse(readFileSync(`${root}packages/blueprints/scenes/${name}.bp`, "utf8")),
   })),
 ];
 
 const build = await Bun.build({
-  entrypoints: [`${root}packages/blueprint/test/browser/presenters.page.ts`],
+  entrypoints: [`${root}packages/blueprints/test/browser/presenters.page.ts`],
   target: "browser",
 });
 if (!build.success) throw new Error(`bundle failed: ${JSON.stringify(build.logs)}`);
@@ -70,7 +70,7 @@ const server = Bun.serve({
       return new Response(js, { headers: { "content-type": "text/javascript" } });
     if (path === "/cases.json") return Response.json(cases);
     if (path === "/fg_blueprint_bg.wasm")
-      return new Response(readFileSync(`${root}packages/blueprint/wasm/fg_blueprint_bg.wasm`), {
+      return new Response(readFileSync(`${root}packages/blueprints/wasm/fg_blueprint_bg.wasm`), {
         headers: { "content-type": "application/wasm" },
       });
     return new Response("not found", { status: 404 });

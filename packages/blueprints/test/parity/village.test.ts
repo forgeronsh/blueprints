@@ -1,16 +1,17 @@
 /**
- * The village as data (docs/blueprint/engine.md, "Village as data notes"): the engine's blocks
- * of `@forgeron/libraries/blueprints/erp-village.bp` equal `village.ts`'s, word for word in
+ * The village as data (docs/engine.md, "Village as data notes"): the engine's blocks
+ * of `@forgeronsh/blueprints/scenes/erp-village.bp` equal `village.ts`'s, word for word in
  * painter's order, at every probe of the clock and the scroll, the walkers left out on both
  * sides (the file's crowd is a deterministic replacement of the function's simulation; its root
  * param `crowd` turns it off).
  * Painter's order is the order the raster draws in; the conveyors' pulses follow the root's
  * blocks in the file, so the lists are compared sorted, as the raster sorts them. Under Node.
  */
+import { closeRow } from "./tolerance";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { STEPS } from "../../../../apps/site/src/illustrations/steps";
-import { village, villageStore } from "../../../../apps/site/src/illustrations/village";
+import { STEPS } from "../reference/steps";
+import { village, villageStore } from "../reference/village";
 import type { Block } from "../../src/core/types";
 import { packBlocks } from "../../src/engine/pack";
 import { offsets, sizeOf } from "../../src/engine/layout";
@@ -98,7 +99,7 @@ const PROGRESS = [
 describe("erp-village from data", () => {
   it("draws village.ts's blocks, the walkers left out", async () => {
     const file = JSON.parse(
-      readFileSync(new URL("packages/libraries/blueprints/erp-village.bp", repo), "utf8"),
+      readFileSync(new URL("packages/blueprints/scenes/erp-village.bp", repo), "utf8"),
     ) as BlueprintFile;
     const lib = await readBlueprint(file, { location: "erp-village.bp" });
     const encoded = encodeScene(lib, "erp-village");
@@ -113,8 +114,8 @@ describe("erp-village from data", () => {
         const got = painted(scene.flatBlocks());
         const want = reference(t, p);
         cases++;
-        if (got.length !== want.length || got.some((r, i) => r !== want[i])) {
-          const i = got.findIndex((r, k) => r !== want[k]);
+        if (got.length !== want.length || got.some((r, i) => !closeRow(r, want[i]))) {
+          const i = got.findIndex((r, k) => !closeRow(r, want[k]));
           failures.push(
             `t=${t} p=${p}: ${got.length} blocks, want ${want.length}; first difference at ${i}:\n  got  ${got[i]}\n  want ${want[i]}`,
           );

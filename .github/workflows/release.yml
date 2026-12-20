@@ -1,0 +1,192 @@
+# Releases by hand, from the Actions tab or `gh workflow run release.yml -f version=1.2.3`
+# (add -f dry_run=true to rehearse: no tag, no publication, no deployment):
+# checks that ci-ok is green on the head of main and that the version is above the last one,
+# tags that commit and publishes the GitHub release (notes from the pull requests merged since
+# the last release), publishes @forgeronsh/blueprints to GitHub Packages (npm.pkg.github.com, with
+# the workflow's own token), attaches the packed package (.tgz) to the release and deploys the
+# site to Cloudflare (blueprint.forgeron.sh). No release pull request and no changelog file.
+#
+# Secrets: none for the package (GITHUB_TOKEN). CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID,
+# repository secrets, for the deployment only; a missing one stops that job with a message.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, without the v (1.2.3)
+        required: true
+        type: string
+      dry_run:
+        description: Rehearse only, from the head of main - no tag, no publication (npm publish --dry-run), no deployment
+        required: false
+        type: boolean
+        default: false
+
+# Two releases never run at the same time.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the tag and the release
+      checks: read # ci-ok on the commit
+    outputs:
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # Watches the runner's network, processes and files. Audit mode: a project lists the
+      # endpoints its jobs need (see the run's report) and then sets egress-policy: block.
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || fail "run it on main, not $GITHUB_REF"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "the version is X.Y.Z, without the v: $VERSION"
+          green="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=ci-ok" \
+            --jq '[.check_runs[] | select(.conclusion == "success")] | length')"
+          [ "$green" -gt 0 ] || fail "ci-ok is not green on $GITHUB_SHA"
+          last="$(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n 1 || true)"
+          if [ -n "$last" ]; then
+            [ "$(printf '%s\n%s\n' "$last" "$VERSION" | sort -V | tail -n 1)" = "$VERSION" ] \
+              && [ "$last" != "$VERSION" ] || fail "$VERSION is not above the last release, $last"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: would tag v$VERSION on $GITHUB_SHA (last release: ${last:-none})." >> "$GITHUB_STEP_SUMMARY"
+            echo "tag_name=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$VERSION" --generate-notes
+          echo "tag_name=v$VERSION" >> "$GITHUB_OUTPUT"
+
+  # Builds the package at the release's tag (at the head of main for a dry run), stages it
+  # (scripts/stage-package.ts: the version and the published exports written in) and publishes it
+  # to GitHub Packages. The workflow's token is enough: the package lives in this repository's
+  # owner, under the scope @forgeronsh.
+  publish:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write # GitHub Packages
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.tag_name || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Build and stage
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          bunx moon run blueprints:build
+          bun scripts/stage-package.ts "$VERSION" "$RUNNER_TEMP/stage"
+          mkdir -p "$RUNNER_TEMP/pack"
+          (cd "$RUNNER_TEMP/stage" && npm pack --pack-destination "$RUNNER_TEMP/pack")
+      # The same bytes npm receives, kept for the GitHub release (job attach).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarball
+          path: ${{ runner.temp }}/pack/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish to GitHub Packages
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        working-directory: ${{ runner.temp }}/stage
+        run: |
+          set -euo pipefail
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" > "$RUNNER_TEMP/npmrc"
+          if [ "$DRY_RUN" = "true" ]; then
+            npm publish --dry-run --userconfig "$RUNNER_TEMP/npmrc"
+            echo "Dry run: nothing was published." >> "$GITHUB_STEP_SUMMARY"
+          else
+            npm publish --userconfig "$RUNNER_TEMP/npmrc"
+          fi
+
+  # Attaches the tarball to the GitHub release, so that the package installs from a URL too.
+  attach:
+    needs: [release, publish]
+    if: ${{ needs.release.outputs.tag_name != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the release asset
+      id-token: write # sign the attestation
+      attestations: write # store it
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarball
+          path: tarball
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: tarball/*.tgz
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: gh release upload "$TAG" tarball/*.tgz --repo "$GITHUB_REPOSITORY" --clobber
+
+  # The site follows the release: blueprint.forgeron.sh shows the version that was just published.
+  # Production is only ever deployed from a release tag.
+  deploy:
+    needs: [release, publish]
+    if: ${{ !cancelled() && needs.release.result == 'success' && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.tag_name }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # The build sees no secret.
+      - name: Build the site
+        working-directory: apps/site
+        run: bun run build
+      - name: Deploy to production
+        working-directory: apps/site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error title=Missing secret::the repository secret $name is not set (Settings, Secrets and variables, Actions). Nothing was deployed."
+              exit 1
+            fi
+          done
+          bun run deploy

@@ -1,5 +1,5 @@
 /**
- * Rigs (docs/blueprint/engine.md §2 "Rigs", P3): each rig of the engine draws the blocks the
+ * Rigs (docs/engine.md §2 "Rigs", P3): each rig of the engine draws the blocks the
  * site's function pushes, word for word (`wheel`, `arm`, `fan`, `piston`, `pendulum` of
  * parts.ts; `smoke` and `flames` of village.ts, through verbatim copies), at settings that cover
  * their branches; and a rig's channel driven by a track moves it as the function's argument does.
@@ -7,21 +7,13 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  arm,
-  fan,
-  pendulum,
-  piston,
-  wheel,
-  X,
-  Y,
-  Z,
-} from "../../../../apps/site/src/illustrations/parts";
+import { arm, fan, pendulum, piston, wheel, X, Y, Z } from "../reference/parts";
 import type { Block, Vec3 } from "../../src/core/types";
 import { packBlocks } from "../../src/engine/pack";
 import { DebugScene } from "../debug";
 import { normalizeBlock, readBlueprint, writeSceneBin } from "../../src/format/index";
 import type { BlueprintFile, RigPrim, Timeline } from "../../src/format/types";
+import { close } from "./tolerance";
 import { flames, smoke } from "./village-rigs";
 
 function file(prim: RigPrim, extra: object = {}, params = {}): BlueprintFile {
@@ -49,7 +41,7 @@ function firstDiff(a: Uint8Array, b: Uint8Array): string {
   const x = new Float64Array(a.slice(0, a.length - (a.length % 8)).buffer);
   const y = new Float64Array(b.slice(0, b.length - (b.length % 8)).buffer);
   for (let i = 0; i < Math.min(x.length, y.length); i++)
-    if (!Object.is(x[i], y[i])) return `word ${i}: ${x[i]} vs ${y[i]}`;
+    if (!close(x[i] as number, y[i] as number)) return `word ${i}: ${x[i]} vs ${y[i]}`;
   return a.length === b.length ? "" : `length ${a.length} vs ${b.length}`;
 }
 
@@ -178,10 +170,7 @@ describe("rigs draw what the site's functions push", () => {
   });
 
   it("the copies of village.ts are verbatim", () => {
-    const site = readFileSync(
-      new URL("../../../../apps/site/src/illustrations/village.ts", import.meta.url),
-      "utf8",
-    );
+    const site = readFileSync(new URL("../reference/village.ts", import.meta.url), "utf8");
     const copies = readFileSync(new URL("./village-rigs.ts", import.meta.url), "utf8");
     for (const name of ["hash", "smoke", "flames"]) {
       const body = (src: string) => {

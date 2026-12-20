@@ -1,4 +1,4 @@
-//! State machines (docs/blueprint/engine.md §2, `StateMachine`): each frame, the first
+//! State machines (docs/engine.md §2, `StateMachine`): each frame, the first
 //! transition of a machine whose `from` matches (its current state, or `*` for any other) and
 //! whose condition holds is taken, one per machine per frame. Entering a state starts the clock
 //! of the timelines it plays; its `set` values hold while it is current, under the host's.

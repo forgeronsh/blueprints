@@ -1,6 +1,6 @@
 /**
  * The messages between a page and the worker that plays its scenes (`playInWorker` on the page,
- * `serveBlueprint` in the worker; docs/blueprint/engine.md, "Worker and lazy-load notes"). The
+ * `serveBlueprint` in the worker; docs/engine.md, "Worker and lazy-load notes"). The
  * page sends inputs only; the worker sends back what the page reads.
  */
 import type { Filter } from "../core/filters";

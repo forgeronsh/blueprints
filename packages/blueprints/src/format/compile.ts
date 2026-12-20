@@ -1,8 +1,8 @@
 /**
  * The compiled form of a Blueprint file: each scene as its SceneBin bytes and the few names a
- * player needs, made once at build time (`@forgeron/blueprint/vite`, an import of `x.bp?compiled`)
+ * player needs, made once at build time (`@forgeronsh/blueprints/vite`, an import of `x.bp?compiled`)
  * so that a page ships neither the JSON nor the reader and the SceneBin writer. `loadScene` of
- * `@forgeron/blueprint/engine` plays it; it plays exactly as `createScene` on the read library.
+ * `@forgeronsh/blueprints/engine` plays it; it plays exactly as `createScene` on the read library.
  */
 import type { Library } from "./read";
 import { encodeScene } from "./scenebin";

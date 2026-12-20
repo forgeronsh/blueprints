@@ -1,5 +1,5 @@
 /**
- * The frozen parity cases (docs/blueprint/engine.md, P4): a SHA-256 of each case's four buffers
+ * The frozen parity cases (docs/engine.md, P4): a SHA-256 of each case's four buffers
  * (`material`, `ink`, `tone`, `color`), written once from frames that equalled the TypeScript
  * reference buffer for buffer (P2, P3), before the reference was deleted. The suites compare the
  * engine's frames with `golden.json`; `BLUEPRINT_GOLDEN=write` records them instead (one suite

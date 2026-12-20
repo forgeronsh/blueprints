@@ -1,5 +1,5 @@
 /**
- * Still parity (docs/blueprint/engine.md, P2, frozen in P4): every routed scene of the site, at
+ * Still parity (docs/engine.md, P2, frozen in P4): every routed scene of the site, at
  * the sizes and with the options it is mounted with (`sizes.json`), at t = 0, for active ∈
  * {-1, 0, 1, 2} and labels on and off, drawn by the Rust core from both inputs, gives the frames
  * of `golden.json`: those that equalled the TypeScript reference buffer for buffer until P4
@@ -13,7 +13,7 @@
  */
 import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { ROUTED, evaluate } from "../../../../apps/site/src/illustrations/library/samples";
+import { ROUTED, evaluate } from "../reference/library/samples";
 import { dither, fit, pixelate, render } from "../../src/index";
 import type { Block, Scene } from "../../src/core/types";
 import { EngineScene, EngineHandle } from "../../src/engine/index";
@@ -99,7 +99,7 @@ describe.each(ROUTED)("%s", (name) => {
 
   it("data: the converted file as a SceneBin", async () => {
     const file = JSON.parse(
-      readFileSync(new URL(`packages/libraries/blueprints/${name}.bp`, repo), "utf8"),
+      readFileSync(new URL(`packages/blueprints/scenes/${name}.bp`, repo), "utf8"),
     ) as BlueprintFile;
     const lib = await readBlueprint(file, { location: `${name}.bp` });
     // A scene drawn with rigs (the village) has no picture `flatten` can give: the engine's

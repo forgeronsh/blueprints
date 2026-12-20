@@ -1,5 +1,5 @@
 /**
- * `serveBlueprint`: the worker side of `playInWorker` (docs/blueprint/engine.md, "Worker and
+ * `serveBlueprint`: the worker side of `playInWorker` (docs/engine.md, "Worker and
  * lazy-load notes"). Called once in a module worker: it starts the engine there (one instance for
  * every canvas of the page), takes the canvases the page hands over, and plays each with the same
  * loop as `play` (`loop.ts`) on the 2D presenter. Scene functions cannot cross a `postMessage`,

@@ -1,4 +1,4 @@
-// @forgeron/blueprint: the core. Pure TypeScript: no DOM, no React, no Node module.
+// @forgeronsh/blueprints: the core. Pure TypeScript: no DOM, no React, no Node module.
 // Blocks → scene (iso 2:1, fit) → frame of materials → filters → SVG or RGBA.
 
 export { bayer, type BayerSize } from "./core/bayer";

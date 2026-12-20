@@ -102,9 +102,9 @@ const facts = [
 </Layout>
 
 <script>
-  import { dither, initBlueprint, pixelate } from "@forgeron/blueprint";
-  import { playCompiled } from "@forgeron/blueprint/dom";
-  import servers from "@forgeron/libraries/blueprints/host-servers.bp?compiled";
+  import { dither, initBlueprint, pixelate } from "@forgeronsh/blueprints";
+  import { playCompiled } from "@forgeronsh/blueprints/dom";
+  import servers from "@forgeronsh/blueprints/scenes/host-servers.bp?compiled";
 
   // The palette is the page's: the default one reads --bg, --ink, --accent… from the CSS.
   const canvas = document.querySelector<HTMLCanvasElement>("canvas[data-live]");

@@ -1,6 +1,6 @@
 # Migrating the lab pages to Blueprint
 
-> Status: done (November 16, 2026). The lab pages of `apps/site` (`/lab`, `/lab/landing-a` to `landing-e`) draw every canvas through `@forgeron/blueprint`; the former engine (`apps/site/src/lab/engine.ts`) and the site's copy of the face (`apps/site/src/lab/glyphs.ts`) are gone. This page records the inventory, the decisions and how the absence of regression was checked.
+> Status: done (November 16, 2026). The lab pages of `apps/site` (`/lab`, `/lab/landing-a` to `landing-e`) draw every canvas through `@forgeronsh/blueprints`; the former engine (`apps/site/src/lab/engine.ts`) and the site's copy of the face (`apps/site/src/lab/glyphs.ts`) are gone. This page records the inventory, the decisions and how the absence of regression was checked.
 
 ## Inventory
 
@@ -45,7 +45,7 @@ The React layer of the package stays for a consumer that already ships React.
 
 ### The face moves into the package
 
-The site imports Forge Sans from `@forgeron/blueprint` (`textSvg`, `GLYPHS`, `FORGE_SANS`, `embolden`) and keeps no copy. `textSvg` produces the same markup as the former `pixelText` (checked on the 84 strings of the lab pages, in the four case and weight combinations), and `bayer8` is now `bayer(x, y, 8)` (same 64 thresholds).
+The site imports Forge Sans from `@forgeronsh/blueprints` (`textSvg`, `GLYPHS`, `FORGE_SANS`, `embolden`) and keeps no copy. `textSvg` produces the same markup as the former `pixelText` (checked on the 84 strings of the lab pages, in the four case and weight combinations), and `bayer8` is now `bayer(x, y, 8)` (same 64 thresholds).
 
 ### Behaviour kept from the former engine
 
@@ -67,7 +67,7 @@ A harness outside the repository (headless Chromium over the DevTools protocol, 
 
 Two visible differences outside the canvases are intended:
 
-- `/lab` names where the face now lives (`@forgeron/blueprint`, `core/font.ts`) instead of the deleted `src/lab/glyphs.ts`;
+- `/lab` names where the face now lives (`@forgeronsh/blueprints`, `core/font.ts`) instead of the deleted `src/lab/glyphs.ts`;
 - landing A's stack legend now always highlights the layer of the first frame. The former page script subscribed to `iso:active` after the engine's first frame on that page, so the legend started blank until the cycle moved (landing C to E won the race); `onActive` replays the current index.
 
 Behaviours checked the same before and after: the pointer bends `ember` (frames under a frozen clock bit-identical at two pointer positions), hovering the stack and resource legends highlights the layer (`select`) and toggles the legend, the hero switcher of landing E swaps the scene (`show`) and the pressed button, a resize to 1100 px refits every canvas, frames change over time, drawing stops off screen (0 draws per second for the 11 off-screen canvases of landing A) and under reduced motion (0 draws per second after the first frame), no console error, the same single 404 (`/lab/hero-forge.png`, missing in the repository, landing D) before and after. Built without JavaScript, the pages render the same static SVG titles.

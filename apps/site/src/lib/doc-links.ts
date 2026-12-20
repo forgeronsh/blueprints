@@ -1,8 +1,8 @@
 /** Where the repository's documents live on GitHub: the format's links to its siblings go there. */
-const DOCS = "https://github.com/forgeron-sh/monorepo/blob/main/docs/blueprint/";
+const DOCS = "https://github.com/forgeronsh/blueprints/blob/main/docs/";
 
 /**
- * The format page renders `docs/blueprint/format.md` as it is in the repository. Its relative
+ * The format page renders `docs/format.md` as it is in the repository. Its relative
  * links (`engine.md`, `engine.md#2-the-format`) point at files that are not pages of this site:
  * they go to the documents on GitHub instead. Other links are left as they are.
  */

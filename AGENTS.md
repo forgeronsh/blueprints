@@ -1,0 +1,38 @@
+# blueprints: instructions for agents
+
+Isometric pixel scenes with their own format and engine
+
+Run `./scripts/check` before every commit: the CI runs the same script, and the git hooks
+(`pre-commit install`) run it before a push.
+
+- Everything is in English: code, comments, documentation.
+- Commit messages and pull request titles are Conventional Commits: they tell what a release holds and which number it takes.
+- Never commit a secret. Pin exact versions and commit the lockfile.
+- No GPL, AGPL or LGPL dependency: the dependency review of a pull request refuses them.
+- `CLAUDE.md` is one line, `@AGENTS.md`: edit this file, not that one.
+
+## Where things are
+
+- `docs/` the white paper, the architecture, the `.bp` format (`format.md`) and the engine (`engine.md`). `packages/blueprints` is the published package (`@forgeronsh/blueprints`, on GitHub Packages), `crates/` the Rust engine, `apps/site` the site (`blueprint.forgeron.sh`).
+- The engine's WebAssembly module is committed in `packages/blueprints/wasm/`: after a change in `crates/`, run `bun scripts/blueprint/build-wasm.ts` (needs wasm-bindgen-cli at the crate's exact version and binaryen); `--check` fails when it is stale. The `.bp` schema is `bun scripts/blueprint/gen-schema.ts`.
+- `.prototools` the pinned versions of the tools (proto); `scripts/setup` installs them and the git hooks.
+- `scripts/lint`, `scripts/test`, `scripts/build` the steps of the CI; `scripts/check` runs them all (the heavy tier). The CI runs a light tier on a pull request into a delivery branch (`delivery/*`) or a draft: `CHECK_TIER=light CHECK_BASE=<base branch> ./scripts/lint` and `./scripts/test` check the same locally; `scripts/banner.py` redraws `assets/banner.svg` and `assets/banner.png`.
+- `.copier-answers.yml` the answers this repository was made from (`forgeronsh/template`, Copier). `copier update` brings the template's later versions; never edit the file by hand (skill `template`).
+
+## TypeScript
+
+- Bun is the package manager and runs the scripts; moon runs the tasks of each project (`moon.yml`). Versions are pinned in `.prototools` and the root `package.json`, exactly, with no `^` or `~`.
+- `packages/*` are libraries, not compiled in the workspace: `exports` points at `src/*.ts`; `publishConfig.exports` points at the `dist/` that `tsdown` builds for the release.
+- The parity suites (`packages/blueprints/test/parity`) compare the Rust engine with the TypeScript reference in `test/reference/`: Node 24 pinned in `.prototools`, trig results compared with a tolerance.
+- A new package or app: a `package.json` (`"private": true`, `workspace:*` for the packages it imports), a `moon.yml`, a `tsconfig.json` that extends `@blueprints/tsconfig/base.json`, and its line in `docs/ARCHITECTURE.md`.
+- A package imports only what its `package.json` declares (Bun's isolated install enforces it). Import rules are in `.dependency-cruiser.cjs`.
+- Tests sit next to the code: `src/**/*.test.ts`, run by vitest.
+- After a change: `bun run format` (oxfmt). `bun run check` is the whole check: types, lint, format, tests, knip, import rules.
+
+## Rust
+
+- A Cargo workspace: one crate per folder of `crates/`, the toolchain pinned in `rust-toolchain.toml` (rustup reads it), dependencies pinned exactly (`=1.2.3`) in `[workspace.dependencies]`.
+- No `unsafe`, `unwrap`, `expect`, `panic` or indexing in library code: the workspace lints say so (tests are allowed them in `clippy.toml`). `#[expect(lint, reason = "...")]`, never `#[allow]`.
+- `fg-math` and `fg-blueprint/raster` do no I/O; `fg-blueprint` is the engine (`cdylib` for WebAssembly, `rlib` for tests). One crate depends on another by `path`.
+- Libraries use thiserror, binaries anyhow.
+- `cargo fmt` what you touched; `scripts/lint` runs `cargo fmt --check` and `cargo clippy -- -D warnings`, and `cargo deny check` (licences, sources) when cargo-deny is installed.
