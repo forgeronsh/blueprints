@@ -10,22 +10,18 @@ bun apps/site/scripts/check-links.ts   # after a build: links, anchors, the sche
 
 ## Pages
 
-Drawn with the Forgeron kit (`@forgeron/ui`) only: static parts are server-rendered kit components, the interactive ones are React islands (`src/islands`). The theme follows the system.
+One page, `/`, drawn with the Forgeron kit (`@forgeron/ui`): the static text is Astro, the interactive parts are React islands (`src/islands`). The theme follows the system.
 
-- `/`: a Labs experiment. A big live scene (`host-servers.bp`, pixel size and dither), an editable file, "How a scene is built" in four steps, the library, the notes.
-- `/library`: one card per file of `@forgeronsh/blueprints/scenes`, its first scene drawn at build time as a static SVG (`src/lib/library.ts`, `draw.ts`). Search and the moving/still filter hide cards in the page. Each card opens `/playground?file=<name>`.
-- `/playground`: the files, the text of one, a live canvas, scene, pixel size and dither, and the reader's error with its JSON Pointer. `/viewer` redirects to it.
-- `/format`: the whole of `docs/format.md`, rendered by Astro, with the kit's outline rail. Relative links to `engine.md` go to GitHub (`src/lib/doc-links.ts`).
-- `/notes`: `docs/white-paper.md` and the changelog.
+- Header and footer: `src/components` (the kit's `SiteFooter`, with the lockups of the Forgeron sites).
+- Sections: the hero (`ship.bp`), Write it (an editable file and its scene), Pixels (pixel size, dither), Motion (timeline, state machine, conveyor), Library (twelve scenes; a click opens the file in the editor), Use it.
+- The scenes are the labs files of `@forgeronsh/blueprints` (`packages/blueprints/scenes/labs/`, written by `scripts/blueprint/labs-scenes.py`), read as text by `src/lib/labs.ts`.
+- `/library`, `/playground`, `/viewer`, `/notes` and `/format` redirect to a section of the page or to `docs/format.md` on GitHub.
 - `/schema/v1.json`: the JSON Schema every `.bp` names in `$schema`; `public/_headers` serves it with CORS.
-
-The logo is always "forgeron / blueprints" (`src/components/Brand.tsx`). `src/styles/site.css` is layout only, with kit tokens.
+- `public/fonts`: Forgeron Pixel, Forgeron Pixel Mono and Forgeron Text, not released yet; they move to the `@forgeron/font` release later. `src/styles/site.css` also holds a block that stands in for `@forgeron/ui` 0.6.2 (ui PR #49) until the kit is upgraded.
 
 ## Checks
 
-- `src/lib/library.test.ts`: every file of the library has a picture (only `stack6.bp`, with no prims, has none) and its card data.
-- `src/lib/example.test.ts`: the home page's file and the four steps are valid and draw.
-- `src/lib/schema.test.ts`, `src/lib/doc-links.test.ts`.
+- `src/lib/schema.test.ts`; the labs scenes are read and compiled by `packages/blueprints/src/labs-scenes.test.ts`.
 - `scripts/check-links.ts` (moon task `links`): every internal `href` and `src` of the built pages resolves, every anchor too, and the schema's `$id` is right.
 
 ## Release

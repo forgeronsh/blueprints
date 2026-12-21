@@ -1,15 +1,14 @@
 ---
 import { Button } from "@forgeron/ui";
-import { Band } from "../components/Band";
 import Layout from "../components/Layout.astro";
 ---
 
-<Layout title="Not found | Blueprints" description="This page does not exist." page="none">
-  <Band first title="Not found" lead="No page here. The library, the playground and the format are one click away.">
-    <div class="fg-b-row bp-gap8">
+<Layout title="Not found | Blueprints" description="This page does not exist."
+  other>
+  <section class="v2-sec">
+    <div class="v2-sec-h"><h2>Not found</h2></div>
+    <div class="v2-tools">
       <Button variant="primary" href="/">Home</Button>
-      <Button href="/library">Library</Button>
-      <Button href="/playground">Playground</Button>
     </div>
-  </Band>
+  </section>
 </Layout>

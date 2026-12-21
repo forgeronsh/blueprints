@@ -1,100 +1,86 @@
 ---
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CopyBlock, Eyebrow, Tag, Title } from "@forgeron/ui";
-import { Band } from "../components/Band";
-import { Changelog } from "../components/Changelog";
+import { Button } from "@forgeron/ui";
 import Layout from "../components/Layout.astro";
-import { SceneCard } from "../components/SceneCard";
-import { Wont } from "../components/Wont";
-import Editor from "../islands/Editor";
-import Explorer from "../islands/Explorer";
-import Hero from "../islands/Hero";
-import { HOME_FILES, libraryEntries } from "../lib/library";
+import HeroScene from "../islands/HeroScene";
+import Install from "../islands/Install";
+import Library from "../islands/Library";
+import Motion from "../islands/Motion";
+import Pixels from "../islands/Pixels";
+import Write from "../islands/Write";
 
-const entries = await libraryEntries();
-const moving = entries.filter((e) => e.moves).length;
-const cards = HOME_FILES.map((n) => entries.find((e) => e.name === n)).filter((e) => e !== undefined);
-
-const facts = [
-  ["Engine", "Rust, in WebAssembly"],
-  ["Library", `${entries.length} files`],
-  ["Licence", "Apache-2.0"],
-  ["Status", "Experimental"],
-] as const;
-
-const models = [
-  ["A schema", "Every file names /schema/v1.json. An editor completes it; a wrong value comes back with its JSON Pointer, the message a model needs to fix its own output.", "/schema/v1.json"],
-  ["llms.txt", "The links a model should read and the three lines that make a file, at the root of the site.", "/llms.txt"],
-  ["A Claude skill", "How to build a scene bottom up and check it by drawing it. Copy it into a project's .claude/skills.", ".claude/skills/blueprints"],
+const uses = [
+  ["In a page", "A canvas that plays the scene, or React components", "playCompiled(canvas, file)"],
+  ["At build time", "One SVG per scene, no script in the page", 'renderBlueprint("stack.bp")'],
+  ["In a Worker", "The same engine in WebAssembly, the same pixels", "toSvg(scene)"],
+  ["With Claude", "A skill writes, checks and shows .bp files", "/blueprints a rack room"],
 ] as const;
 ---
 
 <Layout
-  title="Blueprints: isometric pixel scenes, written as text"
-  description="Blueprints is a small file format and one Rust engine in WebAssembly for isometric pixel scenes: write a scene as JSON, or let a model write it. A Forgeron Labs experiment."
-  page="home"
+  title="Blueprints: small isometric pixel scenes, written as plain text"
+  description="Blueprints is a small file format and one engine for isometric pixel scenes: one file describes the scene, the same pixels come out in a page, on a server or in a Worker."
 >
-  <section class="bp-hero">
-    <div class="fg-b-col bp-hero-copy">
-      <Eyebrow>A Forgeron Labs experiment</Eyebrow>
-      <Title as="h1" size="h2">Isometric pixel scenes, written as text.</Title>
-      <p class="fg-muted bp-lead">
-        Blueprints is a small file format and one Rust engine in WebAssembly. Write a scene as JSON, or let a model write it: the same pixels come out in a page and on a server.
-      </p>
-      <CopyBlock label="Install the package" prefix="$" value="bun add @forgeronsh/blueprints" />
-      <div class="fg-b-row bp-gap8">
-        <Button variant="primary" href="/playground">Open the playground</Button>
-        <Button href="/format">Read the format</Button>
-      </div>
-      <dl class="bp-facts">
-        {facts.map(([k, v]) => (
-          <div><dt class="fg-faint">{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
+  <section class="v2-hero">
+    <div class="v2-intro">
+      <p>Small isometric pixel scenes, written as plain text.</p>
     </div>
-    <Hero client:load />
+    <HeroScene client:load />
+    <div class="v2-hero-foot">
+      <p>
+        One file describes the scene. One engine draws it, with the same pixels in a page, on a
+        server or in a Worker.
+      </p>
+      <div class="bp-hero-act">
+        <Install client:load />
+        <div class="v2-tools">
+          <Button variant="primary" href="#use">Install</Button>
+          <Button href="#write">Write a scene</Button>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <Band title="One file, one picture" lead="This is a whole file. Change a number, a size, an ink: the scene plays again as you type. A mistake comes back with the reader's own message. Nothing leaves the page.">
-    <Editor client:visible />
-  </Band>
+  <section class="v2-sec" id="write">
+    <div class="v2-sec-h"><h2>Write it</h2></div>
+    <Write client:visible />
+    <p class="v2-note">
+      Change a number on the left and the scene redraws. A wrong value is named by its path in the
+      file, so a person or a model can fix it.
+    </p>
+  </section>
 
-  <Band title="How a scene is built" lead="Four ideas, from the smallest. Each step is a real file, drawn by the engine.">
-    <Explorer client:visible />
-  </Band>
+  <section class="v2-sec" id="pixels">
+    <div class="v2-sec-h"><h2>Pixels</h2></div>
+    <Pixels client:visible />
+  </section>
 
-  <Band
-    title="The library"
-    lead={`${entries.length} files written for Forgeron's pages: stacks, pipelines, gateways, a village of servers. ${moving} of them move.`}
-  >
-    <Button slot="aside" size="sm" href="/library">See all {entries.length}</Button>
-    <div class="bp-grid4">
-      {cards.map((entry) => <SceneCard entry={entry} />)}
+  <section class="v2-sec" id="motion">
+    <Motion client:visible />
+  </section>
+
+  <section class="v2-sec" id="library">
+    <div class="v2-sec-h"><h2>Library</h2></div>
+    <Library client:visible />
+    <p class="v2-note">Click a scene to open its file in the editor above.</p>
+  </section>
+
+  <section class="v2-sec" id="use">
+    <div class="v2-sec-h"><h2>Use it</h2></div>
+    <div class="v2-get">
+      {
+        uses.map(([title, what, code]) => (
+          <div class="v2-get-row">
+            <span class="bp-use-title">{title}</span>
+            <span class="v2-small">{what}</span>
+            <code class="bp-use-code">{code}</code>
+          </div>
+        ))
+      }
     </div>
-  </Band>
-
-  <Band title="Written by people and by models" lead="The format is plain and validated, so a model can write a scene, check it and fix it on its own.">
-    <div class="bp-grid3">
-      {models.map(([t, d, p]) => (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t}</CardTitle>
-            <CardDescription>{d}</CardDescription>
-          </CardHeader>
-          <CardContent><Tag>{p}</Tag></CardContent>
-        </Card>
-      ))}
+    <div class="v2-install">
+      <span class="v2-meta">Install</span>
+      <Install client:visible />
+      <span class="v2-small">From GitHub Packages, or the .tgz attached to each release.</span>
     </div>
-    <pre class="bp-code fg-mono">{`import { renderBlueprint } from "@forgeronsh/blueprints/render";
-
-const { svg, drawn } = await renderBlueprint(text, { scene: "main", t: 1.2 });
-// drawn === 0: the scene is empty, which a model should treat as a mistake`}</pre>
-  </Band>
-
-  <Band title="Lab notes" lead="Blueprints is an experiment of Forgeron Labs. It moves fast and says what it will not do.">
-    <Button slot="aside" size="sm" href="/notes">All notes</Button>
-    <div class="bp-split">
-      <Changelog compact />
-      <Wont />
-    </div>
-  </Band>
+  </section>
 </Layout>

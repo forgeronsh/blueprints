@@ -1,0 +1,456 @@
+/* Fonts not released yet: Forgeron Pixel, Forgeron Pixel Mono and Forgeron Text (OFL, public/fonts/OFL.txt).
+   They move to the @forgeron/font release later, and these declarations go with them. */
+@font-face {
+  font-family: "Forgeron Pixel";
+  font-weight: 400;
+  src: url("/fonts/ForgeronPixel-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Pixel";
+  font-weight: 500;
+  src: url("/fonts/ForgeronPixel-Medium.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Pixel";
+  font-weight: 700;
+  src: url("/fonts/ForgeronPixel-Bold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Pixel";
+  font-weight: 900;
+  src: url("/fonts/ForgeronPixel-Black.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Pixel Mono";
+  font-weight: 400;
+  src: url("/fonts/ForgeronPixelMono-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Pixel Mono";
+  font-weight: 700;
+  src: url("/fonts/ForgeronPixelMono-Bold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Forgeron Text";
+  font-weight: 100 900;
+  src: url("/fonts/ForgeronText-wght.woff2") format("woff2");
+}
+:root {
+  --font-text: "Forgeron Text", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Forgeron Pixel", "Forgeron Pixel Mono", monospace;
+  --font-code: "Forgeron Pixel Mono", monospace;
+  --ui: var(--font-text);
+  --mono: var(--font-code);
+  --px: var(--font-pixel);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-code);
+  --font-pixel-face: "Forgeron Pixel";
+  --font-bit: var(--font-pixel);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+.v2 {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+.v2-edit {
+  outline: none;
+  caret-color: var(--ink-3);
+}
+.v2-edit:focus {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.v2-meta {
+  font: 500 13px/20px var(--font-text);
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+.v2-small {
+  font: 400 13px/20px var(--font-text);
+  color: var(--ink-2);
+}
+
+:root {
+  --site-w: 1280px;
+  --site-pad: var(--space-8);
+}
+.v2-hero-foot {
+  display: flex;
+  gap: var(--space-8);
+  align-items: end;
+  justify-content: space-between;
+}
+.v2-hero-foot p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-2);
+}
+.v2-sec {
+  padding: var(--space-24) 0 var(--space-16);
+}
+.v2-sec-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+.v2-sec-h h2 {
+  margin: 0;
+  font: 400 20px/30px var(--font-pixel);
+  text-transform: uppercase;
+}
+.v2-tools {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.v2-poster {
+  background: var(--ink);
+  color: var(--bg);
+  padding: var(--space-16) var(--space-12);
+  display: grid;
+  gap: var(--space-8);
+  min-height: 560px;
+  align-content: space-between;
+}
+.v2-poster .v2-meta {
+  color: color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.v2-poster h3 {
+  margin: 0;
+  font: 900 100px/100px var(--font-pixel);
+}
+.v2-poster p {
+  margin: 0;
+  max-width: 560px;
+  font: 400 18px/28px var(--font-text);
+  color: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+.v2-poster pre {
+  margin: 0;
+  font: 400 20px/30px var(--font-code);
+  white-space: pre-wrap;
+}
+.v2-poster-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-8);
+}
+.v2-get {
+  display: grid;
+}
+.v2-get-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+.v2-get-row a {
+  color: var(--ink);
+}
+.v2-install {
+  margin-top: var(--space-12);
+  display: grid;
+  gap: var(--space-3);
+  max-width: 640px;
+}
+.v2-intro {
+  display: grid;
+}
+.v2-intro p {
+  margin: 0;
+  font: 400 24px/34px var(--font-text);
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  max-width: 560px;
+}
+.fg-site-foot {
+  border-top: 0;
+}
+.fg-site-foot-cols {
+  grid-template-columns: minmax(0, 1fr) repeat(var(--fg-foot-cols, 3), auto);
+  column-gap: calc(var(--space-16) * 2);
+}
+.fg-site-foot-about > .fg-logo {
+  display: none;
+}
+.v2-foot-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+.fg-site-foot-col b {
+  font: 500 14px/1.5 var(--font-text);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.fg-site-foot-mono {
+  font: 400 13px/20px var(--font-text);
+}
+.fg-slider-value {
+  font-family: var(--font-text) !important;
+  font-size: 13px;
+}
+.v2-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.v2-flag {
+  display: block;
+  flex: none;
+}
+.fg-site-foot-about p {
+  max-width: 262px;
+}
+.fg-site-foot-cols > .fg-site-foot-col:last-child {
+  padding-right: var(--space-12);
+}
+
+/* Blueprints v2: placement only, kit tokens. */
+.v2-hero {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-8);
+  padding: var(--space-12) 0 var(--space-12);
+}
+.bp-hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+}
+.v2-note {
+  margin: var(--space-8) 0 0;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+
+/* write */
+.bp-write {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-12);
+  align-items: stretch;
+}
+.bp-code textarea {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  font: 400 13px/20px var(--font-code);
+  color: var(--ink);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  caret-color: var(--ink);
+}
+.bp-code textarea:focus {
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.bp-out {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-3);
+}
+.bp-write-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+}
+.bp-status {
+  margin: 0;
+  text-align: right;
+}
+.bp-status[data-bad] {
+  color: var(--danger, #c0392b);
+  text-align: left;
+  font-family: var(--font-code);
+}
+
+/* pixels */
+.bp-pixels-canvas {
+  display: block;
+  width: 100%;
+  height: 560px;
+}
+.bp-pixels-tools {
+  margin-top: var(--space-6);
+  gap: var(--space-6);
+}
+
+/* motion: the poster is the other theme */
+.v2-poster {
+  --bg: #0e0e0e;
+  --ink: #eeeeea;
+  --ink-2: #a6a6a0;
+  --ink-3: #86867f;
+  --ink-dim: #5f5f5a;
+  --line-strong: #2c2c2a;
+  min-height: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .v2-poster {
+    --bg: #f3f3f1;
+    --ink: #151515;
+    --ink-2: #55554e;
+    --ink-3: #75756e;
+    --ink-dim: #a3a39c;
+    --line-strong: #d6d6d0;
+  }
+}
+.v2-poster {
+  background: var(--bg);
+  color: var(--ink);
+}
+.v2-poster .v2-meta {
+  color: var(--ink-3);
+}
+.v2-poster p {
+  color: var(--ink-2);
+}
+.bp-motion-canvas {
+  display: block;
+  width: 100%;
+  height: 480px;
+}
+
+/* library: no cards, the scenes sit on the page */
+.bp-lib {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-8);
+}
+.bp-lib-item {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-3);
+}
+.bp-lib-canvas {
+  display: block;
+  width: 100%;
+  height: 200px;
+  transition: transform 160ms ease;
+}
+.bp-lib-item:hover .bp-lib-canvas {
+  transform: translateY(-4px);
+}
+.bp-lib-item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+.bp-lib-name {
+  display: grid;
+}
+.bp-lib-name b {
+  font: 500 14px/20px var(--font-text);
+}
+
+/* use */
+.bp-use-title {
+  font: 400 32px/44px var(--font-pixel);
+}
+.bp-use-code {
+  font: 400 13px/20px var(--font-code);
+  color: var(--ink-2);
+}
+.v2-get-row {
+  grid-template-columns: 320px minmax(0, 1fr) auto;
+}
+.bp-fail {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .bp-write {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bp-lib {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+canvas {
+  --accent: var(--ink);
+  --danger: var(--ink);
+}
+/* hero: more air around the line and the install command */
+.v2-hero {
+  padding-bottom: var(--space-24);
+}
+.v2-hero .v2-hero-foot {
+  padding-top: var(--space-16);
+  align-items: end;
+}
+.bp-hero-act {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: end;
+  width: 380px;
+}
+.bp-hero-act > :first-child {
+  width: 100%;
+}
+
+/* Until @forgeron/ui 0.6.2 (ui PR #49): the header without side borders, the footer on --site-w and
+   --site-pad, the slash of the brand as a pixel staircase, the wordmark without its veil. Remove this
+   block when the kit is upgraded. */
+.fg-site-brand-sep {
+  display: block;
+  flex: none;
+  color: var(--ink-dim);
+}
+.fg-site-head-in {
+  grid-template-columns: 1fr auto;
+  max-width: var(--site-w, var(--rail));
+  padding: 0 var(--site-pad-r, var(--site-pad, var(--gutter))) 0 var(--site-pad, var(--gutter));
+  border-left: 0;
+  border-right: 0;
+}
+.fg-site-head-in[data-nav] {
+  grid-template-columns: 1fr auto 1fr;
+}
+@media (max-width: 860px) {
+  .fg-site-head-in,
+  .fg-site-head-in[data-nav] {
+    grid-template-columns: 1fr auto;
+  }
+}
+.fg-site-foot-cols {
+  padding: var(--space-12)
+    calc(max(0px, (100% - var(--site-w, 100%)) / 2) + var(--site-pad, var(--gutter)));
+}
+.fg-site-wordmark {
+  padding: 0 calc(max(0px, (100% - var(--site-w, 100%)) / 2) + var(--site-pad, var(--gutter)));
+}
+.fg-site-veil {
+  display: none;
+}
+.fg-site-foot-line {
+  padding: var(--space-4)
+    calc(max(0px, (100% - var(--site-w, 100%)) / 2) + var(--site-pad, var(--gutter)));
+}

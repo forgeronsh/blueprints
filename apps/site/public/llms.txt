@@ -2,11 +2,10 @@
 
 > Isometric pixel scenes written as plain JSON files (`.bp`), drawn by one Rust engine compiled to WebAssembly: the same pixels in a page and on a server. A Forgeron Labs experiment.
 
-- [Format](https://blueprint.forgeron.sh/format): the normative text of the `.bp` format, version 1.
+- [Format](https://github.com/forgeronsh/blueprints/blob/main/docs/format.md): the normative text of the `.bp` format, version 1.
 - [Schema](https://blueprint.forgeron.sh/schema/v1.json): the JSON Schema every file names in `$schema`.
-- [Library](https://blueprint.forgeron.sh/library): every file of the scene library, drawn.
-- [Playground](https://blueprint.forgeron.sh/playground): edit a file and watch its scene play again.
-- [Notes](https://blueprint.forgeron.sh/notes): the white paper and the changelog.
+- [Site](https://blueprint.forgeron.sh): one page: write a scene and watch it play again, pixels, motion, the library, how to use it.
+- [White paper](https://github.com/forgeronsh/blueprints/blob/main/docs/white-paper.md): the problem, the thesis, and what the project will not do.
 - [Source](https://github.com/forgeronsh/blueprints): the package `@forgeronsh/blueprints` (GitHub Packages), the engine, the docs.
 
 To make a scene: write a file with `"$schema": "https://blueprint.forgeron.sh/schema/v1.json"` and `"version": 1`, parts (prims `box`, `line`, `dot`, `label`, `rig`), assemblies of instances, and a scene with a `root`, a `camera` and `depth: "painter"`. Unknown keys are errors. Check it with `renderBlueprint(text)` from `@forgeronsh/blueprints/render`: it returns the SVG, or an error that names the faulty value by JSON Pointer.
