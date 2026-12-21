@@ -14,8 +14,7 @@ tasks:
         "public/**/*",
         "astro.config.ts",
         "package.json",
-        "/docs/format.md",
-        "/docs/white-paper.md",
+        "/packages/blueprints/scenes/labs/*.bp",
       ]
     outputs: ["dist"]
 
@@ -24,16 +23,7 @@ tasks:
   # failed). A script, not a command: moon adds `--noEmit` to a typecheck command's arguments.
   typecheck:
     script: astro check
-    inputs:
-      [
-        "src/**/*",
-        "public/**/*",
-        "tsconfig.json",
-        "astro.config.ts",
-        "package.json",
-        "/docs/format.md",
-        "/docs/white-paper.md",
-      ]
+    inputs: ["src/**/*", "public/**/*", "tsconfig.json", "astro.config.ts", "package.json"]
 
   # The built site: every internal link and anchor resolves, the schema is served.
   links:

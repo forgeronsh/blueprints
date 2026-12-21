@@ -2,15 +2,15 @@
 import "@forgeron/ui/styles.css";
 import "../styles/site.css";
 import { Footer } from "./Footer";
-import { Header, type Page } from "./Header";
-import { VERSION } from "../lib/site";
+import { Header } from "./Header";
 
 interface Props {
   title: string;
   description: string;
-  page: Page;
+  /** A page other than the home page: no canonical address, sections reached from "/". */
+  other?: boolean;
 }
-const { title, description, page } = Astro.props;
+const { title, description, other = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,21 +20,19 @@ const { title, description, page } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {page !== "none" && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {!other && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <a class="bp-skip" href="#main">Skip to content</a>
-    <Header page={page} version={VERSION} />
-    <main id="main">
+    <Header base={other ? "/" : ""} />
+    <main class="v2" id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer base={other ? "/" : ""} />
   </body>
 </html>

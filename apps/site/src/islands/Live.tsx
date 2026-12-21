@@ -33,7 +33,7 @@ function compile(text: string, name: string): Promise<CompiledBlueprint> {
   if (!hit) {
     hit = readBlueprint(text, { location: name }).then(compileBlueprint);
     compiled.set(key, hit);
-    if (compiled.size > 100) compiled.delete(compiled.keys().next().value as string);
+    if (compiled.size > 200) compiled.delete(compiled.keys().next().value as string);
   }
   return hit;
 }
@@ -52,6 +52,8 @@ export interface LiveProps {
   scene?: string | undefined;
   pixel?: number;
   dither?: boolean;
+  /** One frame, no loop (cards). */
+  still?: boolean;
   className?: string;
   label: string;
   onStatus?: (s: LiveStatus) => void;
@@ -64,6 +66,7 @@ export function Live({
   scene,
   pixel = 2,
   dither: dith = true,
+  still,
   className,
   label,
   onStatus,
@@ -93,7 +96,10 @@ export function Live({
         player = playCompiled(
           el,
           { compiled: c, scene: s },
-          { filters: [pixelate(pixel), ...(dith ? [dither({ matrix: 4 })] : [])] },
+          {
+            filters: [pixelate(pixel), ...(dith ? [dither({ matrix: 4 })] : [])],
+            ...(still ? { reducedMotion: true } : {}),
+          },
         );
         status.current?.({ ok: true, scenes: names });
       } catch (e) {
@@ -105,7 +111,7 @@ export function Live({
       live = false;
       player?.destroy();
     };
-  }, [text, name, scene, pixel, dith]);
+  }, [text, name, scene, pixel, dith, still]);
   if (fail)
     return (
       <div className={`bp-fail ${className ?? ""}`} role="img" aria-label={label}>

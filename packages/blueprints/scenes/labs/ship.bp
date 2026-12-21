@@ -1,0 +1,1513 @@
+{
+  "$schema": "https://blueprint.forgeron.sh/schema/v1.json",
+  "version": 1,
+  "id": "labs/ship",
+  "parts": {
+    "body": {
+      "params": {
+        "t": {
+          "type": "number",
+          "default": 0.4
+        },
+        "l0": {
+          "type": "flag",
+          "default": true
+        },
+        "l1": {
+          "type": "flag",
+          "default": false
+        },
+        "l2": {
+          "type": "flag",
+          "default": true
+        },
+        "l3": {
+          "type": "flag",
+          "default": false
+        },
+        "l4": {
+          "type": "flag",
+          "default": true
+        }
+      },
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            -2,
+            -2,
+            0
+          ],
+          "size": [
+            40,
+            28,
+            0.6
+          ],
+          "tone": [
+            0.03,
+            0.08,
+            0.16
+          ],
+          "layer": -2
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0.6
+            ],
+            [
+              -2,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              -2,
+              0.6
+            ],
+            [
+              0,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              2,
+              -2,
+              0.6
+            ],
+            [
+              2,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              4,
+              -2,
+              0.6
+            ],
+            [
+              4,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              6,
+              -2,
+              0.6
+            ],
+            [
+              6,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              8,
+              -2,
+              0.6
+            ],
+            [
+              8,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              10,
+              -2,
+              0.6
+            ],
+            [
+              10,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              12,
+              -2,
+              0.6
+            ],
+            [
+              12,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              14,
+              -2,
+              0.6
+            ],
+            [
+              14,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              16,
+              -2,
+              0.6
+            ],
+            [
+              16,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              18,
+              -2,
+              0.6
+            ],
+            [
+              18,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              20,
+              -2,
+              0.6
+            ],
+            [
+              20,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              22,
+              -2,
+              0.6
+            ],
+            [
+              22,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              24,
+              -2,
+              0.6
+            ],
+            [
+              24,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              26,
+              -2,
+              0.6
+            ],
+            [
+              26,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              28,
+              -2,
+              0.6
+            ],
+            [
+              28,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              30,
+              -2,
+              0.6
+            ],
+            [
+              30,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              32,
+              -2,
+              0.6
+            ],
+            [
+              32,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              34,
+              -2,
+              0.6
+            ],
+            [
+              34,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              36,
+              -2,
+              0.6
+            ],
+            [
+              36,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              38,
+              -2,
+              0.6
+            ],
+            [
+              38,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0.6
+            ],
+            [
+              38,
+              -2,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              0,
+              0.6
+            ],
+            [
+              38,
+              0,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              2,
+              0.6
+            ],
+            [
+              38,
+              2,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              4,
+              0.6
+            ],
+            [
+              38,
+              4,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              6,
+              0.6
+            ],
+            [
+              38,
+              6,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              8,
+              0.6
+            ],
+            [
+              38,
+              8,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              10,
+              0.6
+            ],
+            [
+              38,
+              10,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              12,
+              0.6
+            ],
+            [
+              38,
+              12,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              14,
+              0.6
+            ],
+            [
+              38,
+              14,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              16,
+              0.6
+            ],
+            [
+              38,
+              16,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              18,
+              0.6
+            ],
+            [
+              38,
+              18,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              20,
+              0.6
+            ],
+            [
+              38,
+              20,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              22,
+              0.6
+            ],
+            [
+              38,
+              22,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              24,
+              0.6
+            ],
+            [
+              38,
+              24,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              26,
+              0.6
+            ],
+            [
+              38,
+              26,
+              0.6
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            0.6
+          ],
+          "size": [
+            6,
+            4,
+            2.8
+          ],
+          "tone": [
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            1,
+            1,
+            3.4
+          ],
+          "size": [
+            3.4,
+            2.2,
+            0.25
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            1,
+            0.8,
+            3.65
+          ],
+          "size": [
+            3.4,
+            0.25,
+            2.2
+          ],
+          "tone": [
+            0.02,
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "kind": "dot",
+          "at": [
+            2.7,
+            1.08,
+            4.8
+          ],
+          "ink": "accent",
+          "size": 3
+        },
+        {
+          "kind": "box",
+          "at": [
+            2.5,
+            5,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            2.65,
+            5.15,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            15,
+            0.5,
+            0.6
+          ],
+          "size": [
+            4,
+            3,
+            1.8
+          ],
+          "tone": [
+            0.05,
+            0.14,
+            0.3
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            16.1,
+            1.2,
+            2.4
+          ],
+          "size": [
+            1.8,
+            1.6,
+            1.3
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            14.1,
+            0.6,
+            3.7
+          ],
+          "size": [
+            5.8,
+            2.8,
+            1.4
+          ],
+          "floors": 0.7
+        },
+        {
+          "kind": "box",
+          "at": [
+            13.1,
+            1.2,
+            4.2
+          ],
+          "size": [
+            1,
+            1.6,
+            0.9
+          ]
+        },
+        {
+          "kind": "rig",
+          "rig": "sparks",
+          "with": {
+            "at": [
+              17,
+              2,
+              5.199999999999999
+            ],
+            "t": "@t",
+            "n": 12,
+            "seed": 3
+          },
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            29,
+            0,
+            0.6
+          ],
+          "size": [
+            5,
+            5,
+            0.9
+          ],
+          "tone": [
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            32.8,
+            1.9,
+            1.5
+          ],
+          "size": [
+            1,
+            1.2,
+            7
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            29.4,
+            1.5,
+            7.199999999999999
+          ],
+          "size": [
+            4.6,
+            2,
+            1.3
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            30.2,
+            1.3,
+            1.5
+          ],
+          "size": [
+            2.4,
+            2.4,
+            0.4
+          ],
+          "look": "accent"
+        },
+        {
+          "kind": "box",
+          "at": [
+            29,
+            17,
+            0.6
+          ],
+          "size": [
+            8,
+            7,
+            0.6
+          ],
+          "tone": [
+            0.04,
+            0.12,
+            0.26
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            30.5,
+            18,
+            1.2
+          ],
+          "size": [
+            5,
+            5,
+            9
+          ],
+          "floors": 1.5,
+          "vents": "+x"
+        },
+        {
+          "kind": "box",
+          "at": [
+            32,
+            19.5,
+            10.2
+          ],
+          "size": [
+            2,
+            2,
+            1.2
+          ],
+          "look": "accent"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            35.55,
+            21.5,
+            2.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l0",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            35.55,
+            21.5,
+            3.7
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l1",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            35.55,
+            21.5,
+            5.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l2",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            35.55,
+            21.5,
+            6.7
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l3",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            35.55,
+            21.5,
+            8.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l4",
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            8,
+            19,
+            0.6
+          ],
+          "size": [
+            5,
+            3,
+            1.6
+          ],
+          "tone": [
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            6.4,
+            19.6,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            6.550000000000001,
+            19.75,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            8.8,
+            22.8,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            8.950000000000001,
+            22.95,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "look": "accent"
+        },
+        {
+          "kind": "box",
+          "at": [
+            11.2,
+            22.8,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            11.35,
+            22.95,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            13.8,
+            19.6,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            13.950000000000001,
+            19.75,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            10,
+            17,
+            0.6
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            10.15,
+            17.15,
+            2.4
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              3,
+              9,
+              0.65
+            ],
+            [
+              17,
+              9,
+              0.65
+            ],
+            [
+              31.5,
+              9,
+              0.65
+            ],
+            [
+              33,
+              9,
+              0.65
+            ],
+            [
+              33,
+              14,
+              0.65
+            ],
+            [
+              10.5,
+              14,
+              0.65
+            ],
+            [
+              10.5,
+              17,
+              0.65
+            ]
+          ],
+          "ink": "dim",
+          "dash": 2
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              17,
+              3.6,
+              0.65
+            ],
+            [
+              17,
+              9,
+              0.65
+            ]
+          ],
+          "ink": "faint",
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              31.5,
+              5,
+              0.65
+            ],
+            [
+              31.5,
+              9,
+              0.65
+            ]
+          ],
+          "ink": "faint",
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              33,
+              14,
+              0.65
+            ],
+            [
+              33,
+              17,
+              0.65
+            ]
+          ],
+          "ink": "faint",
+          "dash": 1
+        },
+        {
+          "kind": "label",
+          "at": [
+            3,
+            2,
+            10
+          ],
+          "text": "Your code",
+          "to": [
+            3,
+            2,
+            5.8999999999999995
+          ],
+          "fixed": true
+        },
+        {
+          "kind": "label",
+          "at": [
+            17,
+            2,
+            12
+          ],
+          "text": "Builds",
+          "to": [
+            17,
+            2,
+            5.3999999999999995
+          ],
+          "fixed": true
+        },
+        {
+          "kind": "label",
+          "at": [
+            31.5,
+            2.5,
+            13
+          ],
+          "text": "Seal",
+          "to": [
+            31.5,
+            2.5,
+            8.6
+          ],
+          "fixed": true
+        },
+        {
+          "kind": "label",
+          "at": [
+            33,
+            20.5,
+            16
+          ],
+          "text": "Your server",
+          "to": [
+            33,
+            20.5,
+            11.4
+          ],
+          "fixed": true
+        },
+        {
+          "kind": "label",
+          "at": [
+            10.5,
+            20.5,
+            8
+          ],
+          "text": "Your team",
+          "to": [
+            10.5,
+            20.5,
+            3.6
+          ],
+          "fixed": true
+        }
+      ]
+    },
+    "bundle": {
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            -0.6,
+            -0.6,
+            0
+          ],
+          "size": [
+            1.2,
+            1.2,
+            1.2
+          ],
+          "look": "accent"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "ship": {
+      "title": "From your code to your team",
+      "depth": "painter",
+      "camera": {
+        "view": 0,
+        "fit": {
+          "fill": 0.98
+        }
+      },
+      "root": {
+        "instances": [
+          {
+            "id": "body",
+            "use": "body"
+          }
+        ]
+      },
+      "description": "A change is written, built, sealed, sent to the Organization's server in Europe and used by the team.",
+      "timelines": {
+        "motion": {
+          "tracks": [
+            {
+              "kind": "spin",
+              "target": "body",
+              "channel": "param:t",
+              "rate": 1
+            },
+            {
+              "kind": "blink",
+              "target": "body",
+              "channel": "param:l0",
+              "rate": 3,
+              "period": 5,
+              "on": 2,
+              "seed": 0
+            },
+            {
+              "kind": "blink",
+              "target": "body",
+              "channel": "param:l1",
+              "rate": 3,
+              "period": 5,
+              "on": 2,
+              "seed": 2
+            },
+            {
+              "kind": "blink",
+              "target": "body",
+              "channel": "param:l2",
+              "rate": 3,
+              "period": 5,
+              "on": 2,
+              "seed": 4
+            },
+            {
+              "kind": "blink",
+              "target": "body",
+              "channel": "param:l3",
+              "rate": 3,
+              "period": 5,
+              "on": 2,
+              "seed": 6
+            },
+            {
+              "kind": "blink",
+              "target": "body",
+              "channel": "param:l4",
+              "rate": 3,
+              "period": 5,
+              "on": 2,
+              "seed": 8
+            },
+            {
+              "kind": "conveyor",
+              "use": "bundle",
+              "path": [
+                [
+                  3,
+                  9,
+                  0.7
+                ],
+                [
+                  17,
+                  9,
+                  0.7
+                ],
+                [
+                  31.5,
+                  9,
+                  0.7
+                ],
+                [
+                  33,
+                  9,
+                  0.7
+                ],
+                [
+                  33,
+                  14,
+                  0.7
+                ],
+                [
+                  10.5,
+                  14,
+                  0.7
+                ],
+                [
+                  10.5,
+                  17,
+                  0.7
+                ]
+              ],
+              "count": 5,
+              "speed": 4
+            }
+          ]
+        }
+      }
+    }
+  }
+}

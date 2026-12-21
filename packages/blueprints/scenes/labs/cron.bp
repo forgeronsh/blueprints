@@ -1,0 +1,465 @@
+{
+  "$schema": "https://blueprint.forgeron.sh/schema/v1.json",
+  "version": 1,
+  "id": "labs/cron",
+  "parts": {
+    "body": {
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            12,
+            12,
+            0.6
+          ],
+          "tone": [
+            0.03,
+            0.08,
+            0.16
+          ],
+          "layer": -2
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0
+            ],
+            [
+              -2,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              -2,
+              0
+            ],
+            [
+              0,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              2,
+              -2,
+              0
+            ],
+            [
+              2,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              4,
+              -2,
+              0
+            ],
+            [
+              4,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              6,
+              -2,
+              0
+            ],
+            [
+              6,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              8,
+              -2,
+              0
+            ],
+            [
+              8,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              10,
+              -2,
+              0
+            ],
+            [
+              10,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              12,
+              -2,
+              0
+            ],
+            [
+              12,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              14,
+              -2,
+              0
+            ],
+            [
+              14,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0
+            ],
+            [
+              14,
+              -2,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              2,
+              0
+            ],
+            [
+              14,
+              2,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              4,
+              0
+            ],
+            [
+              14,
+              4,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              6,
+              0
+            ],
+            [
+              14,
+              6,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              8,
+              0
+            ],
+            [
+              14,
+              8,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              10,
+              0
+            ],
+            [
+              14,
+              10,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              12,
+              0
+            ],
+            [
+              14,
+              12,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              14,
+              0
+            ],
+            [
+              14,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            4,
+            3.5,
+            0.6
+          ],
+          "size": [
+            5,
+            5,
+            9
+          ],
+          "floors": 3
+        },
+        {
+          "kind": "box",
+          "at": [
+            9,
+            4,
+            4.1
+          ],
+          "size": [
+            0.2,
+            4,
+            4
+          ],
+          "tone": [
+            0.02,
+            0.1,
+            0.1
+          ]
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              9.25,
+              6,
+              6.1
+            ],
+            [
+              9.25,
+              6,
+              7.6
+            ]
+          ],
+          "ink": "ink"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              9.25,
+              6,
+              6.1
+            ],
+            [
+              9.25,
+              7.3,
+              6.1
+            ]
+          ],
+          "ink": "accent"
+        },
+        {
+          "kind": "box",
+          "at": [
+            5.5,
+            5,
+            9.6
+          ],
+          "size": [
+            2,
+            2,
+            1.5
+          ],
+          "look": "accent"
+        },
+        {
+          "kind": "label",
+          "at": [
+            6,
+            6,
+            15.1
+          ],
+          "text": "Cron jobs",
+          "to": [
+            6,
+            6,
+            11.1
+          ],
+          "fixed": true
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "cron": {
+      "title": "Cron jobs",
+      "depth": "painter",
+      "camera": {
+        "view": 0,
+        "fit": {}
+      },
+      "root": {
+        "instances": [
+          {
+            "id": "body",
+            "use": "body"
+          }
+        ]
+      }
+    }
+  }
+}

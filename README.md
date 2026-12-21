@@ -27,7 +27,7 @@
 
 Blueprints draws small isometric pixel scenes (a stack, a pipeline, a village of servers) from a plain text file, `.bp`. A scene has parts, timelines, state machines and rigs, so it can move. One Rust engine, compiled to WebAssembly, renders it to an SVG at build time or to a canvas in the browser, with the same pixels everywhere. The format is validated by a JSON Schema, so a person or a model can write it. It is not a 3D engine and not a drawing tool.
 
-Site, with the format, the library and a playground: [blueprint.forgeron.sh](https://blueprint.forgeron.sh). The thesis is in the [white paper](docs/white-paper.md), the layout in [ARCHITECTURE.md](docs/ARCHITECTURE.md), the format in [docs/format.md](docs/format.md).
+Site, one page to write a scene, change its pixels and browse the library: [blueprint.forgeron.sh](https://blueprint.forgeron.sh). The thesis is in the [white paper](docs/white-paper.md), the layout in [ARCHITECTURE.md](docs/ARCHITECTURE.md), the format in [docs/format.md](docs/format.md).
 
 ## Install
 
