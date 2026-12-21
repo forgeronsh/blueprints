@@ -22,6 +22,7 @@
       "dependencies": {
         "@astrojs/react": "7.1.10",
         "@blueprints/tsconfig": "workspace:*",
+        "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz",
         "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.6.2/forgeron-ui-0.6.2.tgz",
         "@forgeronsh/blueprints": "workspace:*",
         "astro": "7.5.1",
@@ -66,7 +67,7 @@
     },
   },
   "overrides": {
-    "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
+    "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz",
     "@forgeron/icons": "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
     "@forgeron/shaders": "https://github.com/forgeronsh/ui/releases/download/shaders-v0.1.0/forgeron-shaders-0.1.0.tgz",
   },
@@ -285,7 +286,7 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/ui/releases/download/font-v0.1.1/forgeron-font-0.1.1.tgz", {}, "sha512-KqRoY6RXoPzIPwf5Ts2j/zxazjEdFjNmKspYuyvcZyTKO37AzMVS6/oy6BSuRd9g3UuaIHRDvjTcHi4kHFEvxA=="],
+    "@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz", {}, "sha512-ycb4st52MXA01QTh1wA2MlpjE2KFGfAv7RkUC0kSsVLlPbtPwURa9IexjFnQUK2Sj8U7hLaWnLNfwtks4/EDpA=="],
 
     "@forgeron/icons": ["@forgeron/icons@https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz", { "peerDependencies": { "react": "19.3.1" }, "optionalPeers": ["react"] }, "sha512-T9t09IwZY55qwDx7xe+hxkAJRBqWm6px8qow4hJ47Y7nPK6+S+ooBDJI8xAng1HaLTNzaVM0MJLbgNnZn2889A=="],
 
@@ -1352,6 +1353,8 @@
     "@cspotcode/source-map-support/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
     "@forgeron/ui/@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz", {}, "sha512-xhTTY7kbE9/g0wos3RzVbCdvQFYxAFd2+hy46mCbwRkbQso5j9vTLxgWk6Iy0KhllfElzAkvh9sFY96JBaCXSg=="],
+
+    "@forgeronsh/blueprints/@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/ui/releases/download/font-v0.1.1/forgeron-font-0.1.1.tgz", {}, "sha512-KqRoY6RXoPzIPwf5Ts2j/zxazjEdFjNmKspYuyvcZyTKO37AzMVS6/oy6BSuRd9g3UuaIHRDvjTcHi4kHFEvxA=="],
 
     "@img/sharp-wasm32/@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
