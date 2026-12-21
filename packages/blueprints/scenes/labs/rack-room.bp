@@ -1,0 +1,1208 @@
+{
+  "$schema": "https://blueprint.forgeron.sh/schema/v1.json",
+  "version": 1,
+  "id": "labs/rack-room",
+  "parts": {
+    "rack": {
+      "params": {
+        "l0": {
+          "type": "flag",
+          "default": true
+        },
+        "l1": {
+          "type": "flag",
+          "default": false
+        },
+        "l2": {
+          "type": "flag",
+          "default": true
+        },
+        "l3": {
+          "type": "flag",
+          "default": false
+        },
+        "l4": {
+          "type": "flag",
+          "default": true
+        }
+      },
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            3,
+            3,
+            0.5
+          ],
+          "tone": [
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            0.5
+          ],
+          "size": [
+            3,
+            3,
+            1.4
+          ],
+          "vents": "+x"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            2.5,
+            1.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l0",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            1.6,
+            1.2
+          ],
+          "ink": "dim",
+          "size": 2,
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            2.0
+          ],
+          "size": [
+            3,
+            3,
+            1.4
+          ],
+          "vents": "+x"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            2.5,
+            2.7
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l1",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            1.6,
+            2.7
+          ],
+          "ink": "dim",
+          "size": 2,
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            3.5
+          ],
+          "size": [
+            3,
+            3,
+            1.4
+          ],
+          "vents": "+x"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            2.5,
+            4.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l2",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            1.6,
+            4.2
+          ],
+          "ink": "dim",
+          "size": 2,
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            5.0
+          ],
+          "size": [
+            3,
+            3,
+            1.4
+          ],
+          "vents": "+x"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            2.5,
+            5.7
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l3",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            1.6,
+            5.7
+          ],
+          "ink": "dim",
+          "size": 2,
+          "layer": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            6.5
+          ],
+          "size": [
+            3,
+            3,
+            1.4
+          ],
+          "vents": "+x"
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            2.5,
+            7.2
+          ],
+          "ink": "ink",
+          "size": 3,
+          "visible": "@l4",
+          "layer": 1
+        },
+        {
+          "kind": "dot",
+          "at": [
+            3.05,
+            1.6,
+            7.2
+          ],
+          "ink": "dim",
+          "size": 2,
+          "layer": 1
+        }
+      ]
+    },
+    "room": {
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            -4,
+            -4,
+            0
+          ],
+          "size": [
+            34,
+            24,
+            0.5
+          ],
+          "tone": [
+            0.03,
+            0.08,
+            0.16
+          ],
+          "layer": -2
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              -4,
+              0.5
+            ],
+            [
+              -4,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -4,
+              0.5
+            ],
+            [
+              -2,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              -4,
+              0.5
+            ],
+            [
+              0,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              2,
+              -4,
+              0.5
+            ],
+            [
+              2,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              4,
+              -4,
+              0.5
+            ],
+            [
+              4,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              6,
+              -4,
+              0.5
+            ],
+            [
+              6,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              8,
+              -4,
+              0.5
+            ],
+            [
+              8,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              10,
+              -4,
+              0.5
+            ],
+            [
+              10,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              12,
+              -4,
+              0.5
+            ],
+            [
+              12,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              14,
+              -4,
+              0.5
+            ],
+            [
+              14,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              16,
+              -4,
+              0.5
+            ],
+            [
+              16,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              18,
+              -4,
+              0.5
+            ],
+            [
+              18,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              20,
+              -4,
+              0.5
+            ],
+            [
+              20,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              22,
+              -4,
+              0.5
+            ],
+            [
+              22,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              24,
+              -4,
+              0.5
+            ],
+            [
+              24,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              26,
+              -4,
+              0.5
+            ],
+            [
+              26,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              28,
+              -4,
+              0.5
+            ],
+            [
+              28,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              30,
+              -4,
+              0.5
+            ],
+            [
+              30,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              -4,
+              0.5
+            ],
+            [
+              30,
+              -4,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              -2,
+              0.5
+            ],
+            [
+              30,
+              -2,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              0,
+              0.5
+            ],
+            [
+              30,
+              0,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              2,
+              0.5
+            ],
+            [
+              30,
+              2,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              4,
+              0.5
+            ],
+            [
+              30,
+              4,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              6,
+              0.5
+            ],
+            [
+              30,
+              6,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              8,
+              0.5
+            ],
+            [
+              30,
+              8,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              10,
+              0.5
+            ],
+            [
+              30,
+              10,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              12,
+              0.5
+            ],
+            [
+              30,
+              12,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              14,
+              0.5
+            ],
+            [
+              30,
+              14,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              16,
+              0.5
+            ],
+            [
+              30,
+              16,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              18,
+              0.5
+            ],
+            [
+              30,
+              18,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -4,
+              20,
+              0.5
+            ],
+            [
+              30,
+              20,
+              0.5
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              1.5,
+              9
+            ],
+            [
+              16.6,
+              1.5,
+              9
+            ]
+          ],
+          "ink": "ink"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              2.1,
+              9
+            ],
+            [
+              16.6,
+              2.1,
+              9
+            ]
+          ],
+          "ink": "dim"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              9.5,
+              9
+            ],
+            [
+              16.6,
+              9.5,
+              9
+            ]
+          ],
+          "ink": "ink"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              10.1,
+              9
+            ],
+            [
+              16.6,
+              10.1,
+              9
+            ]
+          ],
+          "ink": "dim"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              16.6,
+              1.8,
+              9
+            ],
+            [
+              20,
+              1.8,
+              9
+            ],
+            [
+              20,
+              9.8,
+              9
+            ],
+            [
+              16.6,
+              9.8,
+              9
+            ]
+          ],
+          "ink": "dim"
+        },
+        {
+          "kind": "box",
+          "at": [
+            21,
+            0,
+            0.5
+          ],
+          "size": [
+            4,
+            3,
+            7
+          ],
+          "vents": "+x",
+          "floors": 3.5
+        },
+        {
+          "kind": "box",
+          "at": [
+            21,
+            8,
+            0.5
+          ],
+          "size": [
+            4,
+            3,
+            7
+          ],
+          "vents": "+x",
+          "floors": 3.5
+        },
+        {
+          "kind": "box",
+          "at": [
+            20,
+            14,
+            0.5
+          ],
+          "size": [
+            6,
+            3,
+            2.4
+          ],
+          "tone": [
+            0.05,
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            21,
+            14.4,
+            2.9
+          ],
+          "size": [
+            3,
+            0.3,
+            2
+          ],
+          "tone": [
+            0.02,
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "kind": "dot",
+          "at": [
+            22.5,
+            14.75,
+            4
+          ],
+          "ink": "accent",
+          "size": 3
+        },
+        {
+          "kind": "box",
+          "at": [
+            22,
+            18,
+            0.5
+          ],
+          "size": [
+            0.9,
+            0.9,
+            1.7
+          ],
+          "tone": [
+            0.1,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            22.15,
+            18.15,
+            2.3
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.6
+          ]
+        },
+        {
+          "kind": "label",
+          "at": [
+            8,
+            4,
+            15
+          ],
+          "text": "Racks",
+          "to": [
+            8,
+            1.5,
+            9
+          ],
+          "fixed": true
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "rack-room": {
+      "title": "A rack room",
+      "depth": "painter",
+      "camera": {
+        "view": 0,
+        "fit": {}
+      },
+      "root": {
+        "instances": [
+          {
+            "id": "room",
+            "use": "room"
+          },
+          {
+            "id": "r00",
+            "use": "rack",
+            "at": [
+              0.0,
+              0,
+              0.5
+            ],
+            "params": {
+              "l0": true,
+              "l1": false,
+              "l2": false,
+              "l3": true,
+              "l4": false
+            }
+          },
+          {
+            "id": "r01",
+            "use": "rack",
+            "at": [
+              3.4,
+              0,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": false,
+              "l2": true,
+              "l3": false,
+              "l4": false
+            }
+          },
+          {
+            "id": "r02",
+            "use": "rack",
+            "at": [
+              6.8,
+              0,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": true,
+              "l2": false,
+              "l3": false,
+              "l4": true
+            }
+          },
+          {
+            "id": "r03",
+            "use": "rack",
+            "at": [
+              10.2,
+              0,
+              0.5
+            ],
+            "params": {
+              "l0": true,
+              "l1": false,
+              "l2": false,
+              "l3": true,
+              "l4": false
+            }
+          },
+          {
+            "id": "r04",
+            "use": "rack",
+            "at": [
+              13.6,
+              0,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": false,
+              "l2": true,
+              "l3": false,
+              "l4": false
+            }
+          },
+          {
+            "id": "r10",
+            "use": "rack",
+            "at": [
+              0.0,
+              8,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": false,
+              "l2": true,
+              "l3": false,
+              "l4": false
+            }
+          },
+          {
+            "id": "r11",
+            "use": "rack",
+            "at": [
+              3.4,
+              8,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": true,
+              "l2": false,
+              "l3": false,
+              "l4": true
+            }
+          },
+          {
+            "id": "r12",
+            "use": "rack",
+            "at": [
+              6.8,
+              8,
+              0.5
+            ],
+            "params": {
+              "l0": true,
+              "l1": false,
+              "l2": false,
+              "l3": true,
+              "l4": false
+            }
+          },
+          {
+            "id": "r13",
+            "use": "rack",
+            "at": [
+              10.2,
+              8,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": false,
+              "l2": true,
+              "l3": false,
+              "l4": false
+            }
+          },
+          {
+            "id": "r14",
+            "use": "rack",
+            "at": [
+              13.6,
+              8,
+              0.5
+            ],
+            "params": {
+              "l0": false,
+              "l1": true,
+              "l2": false,
+              "l3": false,
+              "l4": true
+            }
+          }
+        ]
+      },
+      "description": "Two rows of racks, their cable trays, the cooling and the person who watches them."
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "$schema": "https://blueprint.forgeron.sh/schema/v1.json",
+  "version": 1,
+  "id": "labs/gateway",
+  "parts": {
+    "body": {
+      "prims": [
+        {
+          "kind": "box",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            12,
+            12,
+            0.6
+          ],
+          "tone": [
+            0.03,
+            0.08,
+            0.16
+          ],
+          "layer": -2
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0
+            ],
+            [
+              -2,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              -2,
+              0
+            ],
+            [
+              0,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              2,
+              -2,
+              0
+            ],
+            [
+              2,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              4,
+              -2,
+              0
+            ],
+            [
+              4,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              6,
+              -2,
+              0
+            ],
+            [
+              6,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              8,
+              -2,
+              0
+            ],
+            [
+              8,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              10,
+              -2,
+              0
+            ],
+            [
+              10,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              12,
+              -2,
+              0
+            ],
+            [
+              12,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              14,
+              -2,
+              0
+            ],
+            [
+              14,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              -2,
+              0
+            ],
+            [
+              14,
+              -2,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              2,
+              0
+            ],
+            [
+              14,
+              2,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              4,
+              0
+            ],
+            [
+              14,
+              4,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              6,
+              0
+            ],
+            [
+              14,
+              6,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              8,
+              0
+            ],
+            [
+              14,
+              8,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              10,
+              0
+            ],
+            [
+              14,
+              10,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              12,
+              0
+            ],
+            [
+              14,
+              12,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              -2,
+              14,
+              0
+            ],
+            [
+              14,
+              14,
+              0
+            ]
+          ],
+          "ink": "faint",
+          "decor": true,
+          "dash": 1
+        },
+        {
+          "kind": "box",
+          "at": [
+            2.5,
+            4.5,
+            0.6
+          ],
+          "size": [
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            7.5,
+            4.5,
+            0.6
+          ],
+          "size": [
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "kind": "box",
+          "at": [
+            2.5,
+            4.5,
+            6.6
+          ],
+          "size": [
+            7,
+            3,
+            1.4
+          ],
+          "look": "accent"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              0.5,
+              6,
+              0.65
+            ],
+            [
+              11.5,
+              6,
+              0.65
+            ]
+          ],
+          "ink": "dim",
+          "dash": 2
+        },
+        {
+          "kind": "box",
+          "at": [
+            5.3,
+            5.3,
+            0.6
+          ],
+          "size": [
+            1.4,
+            1.4,
+            1.4
+          ]
+        },
+        {
+          "kind": "label",
+          "at": [
+            6,
+            6,
+            12.0
+          ],
+          "text": "Gateway",
+          "to": [
+            6,
+            6,
+            8.0
+          ],
+          "fixed": true
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "gateway": {
+      "title": "Gateway",
+      "depth": "painter",
+      "camera": {
+        "view": 0,
+        "fit": {}
+      },
+      "root": {
+        "instances": [
+          {
+            "id": "body",
+            "use": "body"
+          }
+        ]
+      }
+    }
+  }
+}
