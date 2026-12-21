@@ -17,7 +17,7 @@ One page, `/`, drawn with the Forgeron kit (`@forgeron/ui`): the static text is 
 - The scenes are the labs files of `@forgeronsh/blueprints` (`packages/blueprints/scenes/labs/`, written by `scripts/blueprint/labs-scenes.py`), read as text by `src/lib/labs.ts`.
 - `/library`, `/playground`, `/viewer`, `/notes` and `/format` redirect to a section of the page or to `docs/format.md` on GitHub.
 - `/schema/v1.json`: the JSON Schema every `.bp` names in `$schema`; `public/_headers` serves it with CORS.
-- `public/fonts`: Forgeron Pixel, Forgeron Pixel Mono and Forgeron Text, not released yet; they move to the `@forgeron/font` release later. `src/styles/site.css` also holds a block that stands in for `@forgeron/ui` 0.6.2 (ui PR #49) until the kit is upgraded.
+- The faces (Forgeron Pixel, Forgeron Pixel Mono, Forgeron Text) come from the `@forgeron/font` release (`fonts.css`, imported by `src/components/Layout.astro`).
 
 ## Checks
 

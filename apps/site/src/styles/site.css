@@ -1,40 +1,3 @@
-/* Fonts not released yet: Forgeron Pixel, Forgeron Pixel Mono and Forgeron Text (OFL, public/fonts/OFL.txt).
-   They move to the @forgeron/font release later, and these declarations go with them. */
-@font-face {
-  font-family: "Forgeron Pixel";
-  font-weight: 400;
-  src: url("/fonts/ForgeronPixel-Regular.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Pixel";
-  font-weight: 500;
-  src: url("/fonts/ForgeronPixel-Medium.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Pixel";
-  font-weight: 700;
-  src: url("/fonts/ForgeronPixel-Bold.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Pixel";
-  font-weight: 900;
-  src: url("/fonts/ForgeronPixel-Black.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Pixel Mono";
-  font-weight: 400;
-  src: url("/fonts/ForgeronPixelMono-Regular.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Pixel Mono";
-  font-weight: 700;
-  src: url("/fonts/ForgeronPixelMono-Bold.otf") format("opentype");
-}
-@font-face {
-  font-family: "Forgeron Text";
-  font-weight: 100 900;
-  src: url("/fonts/ForgeronText-wght.woff2") format("woff2");
-}
 :root {
   --font-text: "Forgeron Text", ui-sans-serif, system-ui, sans-serif;
   --font-pixel: "Forgeron Pixel", "Forgeron Pixel Mono", monospace;
@@ -386,14 +349,6 @@ body {
   color: var(--ink-3);
   font-size: 13px;
 }
-@media (max-width: 1000px) {
-  .bp-write {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .bp-lib {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 canvas {
   --accent: var(--ink);
   --danger: var(--ink);
@@ -414,4 +369,287 @@ canvas {
 }
 .bp-hero-act > :first-child {
   width: 100%;
+}
+
+/* The shared frame, responsive (socle v3, 40-recherche/2026-12-sites-labs/v3-responsive/src/frame.css). */
+/* Header */
+.sc-brand-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+}
+.sc-lk-small {
+  display: none;
+}
+.fg-site-head-act {
+  gap: var(--space-2);
+  align-items: center;
+}
+.sc-menu-key {
+  all: unset;
+  display: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sc-menu-key:hover {
+  background: var(--fill-1);
+}
+.sc-menu-key:focus-visible {
+  box-shadow: 0 0 0 2px var(--ink-3);
+}
+.sc-menu {
+  display: none;
+}
+/* the kit hides the sections at 860 px: keep them up to the phone */
+@media (max-width: 860px) and (min-width: 641px) {
+  .fg-site-head-in[data-nav] {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .fg-site-head-nav {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+  .sc-lk-big {
+    display: none;
+  }
+  .sc-lk-small {
+    display: inline-flex;
+  }
+  .sc-menu-key {
+    display: grid;
+  }
+  .sc-menu {
+    display: grid;
+    position: fixed;
+    inset: 56px 0 0;
+    z-index: 4;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-8) var(--site-pad);
+    background: var(--bg);
+  }
+  .sc-menu a {
+    font: 500 24px/40px var(--font-text);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+.fg-site-foot-col a {
+  white-space: nowrap;
+}
+.fg-site-foot-line {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+@media (max-width: 1024px) {
+  .fg-site-foot-cols {
+    grid-template-columns: repeat(var(--fg-foot-cols, 3), minmax(0, 1fr));
+    column-gap: var(--space-8);
+    row-gap: var(--space-12);
+  }
+  .fg-site-foot-about {
+    grid-column: 1 / -1;
+  }
+  .fg-site-foot-cols > .fg-site-foot-col:last-child {
+    padding-right: 0;
+  }
+}
+@media (max-width: 640px) {
+  .fg-site-foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-8);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  .fg-site-wordmark {
+    overflow: visible;
+  }
+}
+
+/* Responsive: tablet 641 to 1024 px, phone up to 640 px (the same steps as the shared frame). */
+@media (max-width: 1024px) {
+  :root {
+    --site-pad: var(--space-8);
+  }
+  .v2-sec {
+    padding: var(--space-16) 0 var(--space-12);
+  }
+  .v2-sec-h {
+    margin-bottom: var(--space-8);
+  }
+  .v2-hero {
+    min-height: 0;
+    padding: var(--space-8) 0 var(--space-16);
+  }
+  .bp-hero-canvas {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+  .v2-hero .v2-hero-foot {
+    padding-top: var(--space-8);
+  }
+  .bp-write {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .bp-out {
+    order: -1;
+  }
+  .bp-write-canvas {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  .bp-code textarea {
+    min-height: 0;
+    height: 360px;
+  }
+  .bp-code {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+  .bp-pixels-canvas {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .v2-poster {
+    padding: var(--space-12) var(--space-8);
+  }
+  .bp-motion-canvas {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .bp-lib {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .bp-lib-canvas {
+    height: 180px;
+  }
+  .v2-get-row {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-2) var(--space-6);
+  }
+  .bp-use-code {
+    grid-column: 2;
+  }
+  .bp-use-title {
+    font-size: 26px;
+    line-height: 36px;
+    grid-row: span 2;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --site-pad: 20px;
+  }
+  .v2 {
+    padding: 0 var(--site-pad);
+  }
+  .v2-sec {
+    padding: var(--space-12) 0 var(--space-8);
+  }
+  .v2-sec-h {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+  .v2-intro p {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .v2-hero {
+    gap: var(--space-4);
+    padding: var(--space-6) 0 var(--space-12);
+  }
+  .v2-hero .v2-hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+    padding-top: 0;
+  }
+  .v2-hero-foot p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .bp-hero-act {
+    width: auto;
+    flex: initial;
+    justify-items: start;
+  }
+  .bp-write-canvas,
+  .bp-pixels-canvas,
+  .bp-motion-canvas {
+    aspect-ratio: 1 / 1;
+  }
+  .bp-code textarea {
+    height: 300px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .bp-status {
+    text-align: left;
+  }
+  .bp-pixels-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .bp-pixels-tools > div {
+    width: auto !important;
+  }
+  .bp-pixels-tools > * {
+    align-self: start;
+  }
+  .bp-pixels-tools > div:first-child {
+    align-self: stretch;
+  }
+  .v2-poster {
+    padding: var(--space-8) var(--space-6);
+    gap: var(--space-6);
+  }
+  .v2-poster p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .bp-lib {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-4);
+  }
+  .bp-lib-canvas {
+    height: 140px;
+  }
+  .v2-get-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 20px 0;
+  }
+  .bp-use-title {
+    font-size: 24px;
+    line-height: 32px;
+    grid-row: auto;
+  }
+  .bp-use-code {
+    grid-column: auto;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .v2-install {
+    margin-top: var(--space-8);
+  }
+}
+.bp-hero-act {
+  flex: none;
+  max-width: 100%;
+}
+.bp-hero-act > :first-child {
+  white-space: nowrap;
 }
