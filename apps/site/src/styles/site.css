@@ -1,15 +1,3 @@
-:root {
-  --font-text: "Forgeron Text", ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: "Forgeron Pixel", "Forgeron Pixel Mono", monospace;
-  --font-code: "Forgeron Pixel Mono", monospace;
-  --ui: var(--font-text);
-  --mono: var(--font-code);
-  --px: var(--font-pixel);
-  --font-sans: var(--font-text);
-  --font-mono: var(--font-code);
-  --font-pixel-face: "Forgeron Pixel";
-  --font-bit: var(--font-pixel);
-}
 body {
   margin: 0;
   background: var(--bg);
@@ -147,16 +135,6 @@ body {
   grid-template-columns: minmax(0, 1fr) repeat(var(--fg-foot-cols, 3), auto);
   column-gap: calc(var(--space-16) * 2);
 }
-.fg-site-foot-about > .fg-logo {
-  display: none;
-}
-.v2-foot-lockup {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink);
-  margin-bottom: var(--space-4);
-}
 .fg-site-foot-col b {
   font: 500 14px/1.5 var(--font-text);
   color: var(--ink);
@@ -168,15 +146,6 @@ body {
 .fg-slider-value {
   font-family: var(--font-text) !important;
   font-size: 13px;
-}
-.v2-made {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.v2-flag {
-  display: block;
-  flex: none;
 }
 .fg-site-foot-about p {
   max-width: 262px;
