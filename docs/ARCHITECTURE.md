@@ -18,7 +18,7 @@ One format, one Rust engine, three ways to show it.
 | `packages/blueprints/test/reference/` | The TypeScript scene functions the Rust engine was checked against (parity suites). Test code, never published. |
 | `crates/fg-blueprint/` | The engine: SceneBin reader, scenes with vars, timelines, machines and rigs, raster, labels, shading. `raster/` is its inner crate. |
 | `crates/fg-math/` | The numeric kernel the engine and the raster share. |
-| `apps/site/` | `blueprint.forgeron.sh`: the format, the library and a playground (Astro, Cloudflare). |
+| `apps/site/` | `blueprint.forgeron.sh`: one page: write a scene, pixels, motion, the library (Astro, Cloudflare). |
 | `scripts/blueprint/` | Build and generation scripts: `build-wasm.ts` (the module in `wasm/`), `gen-schema.ts`, `gen-font.ts`, `gen-layout.ts`, `village.ts`, `by-hand.ts`, `check-presenters.ts`. |
 | `scripts/stage-package.ts` | Stages the package for publication (version, published exports). |
 | `.moon/`, `.prototools` | The workspace, the toolchains, the pinned tool versions. |
