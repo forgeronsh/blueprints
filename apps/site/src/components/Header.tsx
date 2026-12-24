@@ -91,7 +91,7 @@ export default function Header({ base = "" }: { base?: string }) {
           ))}
         </nav>
         <span className="fg-site-head-act">
-          <Button size="sm" variant="primary" href={`${base}#use`}>
+          <Button size="sm" href={`${base}#use`}>
             Install
           </Button>
           <button
